@@ -6,7 +6,6 @@ export { default as Accordion } from './Accordion/index.js';
 export { default as Alert } from './Alert/index.js';
 export { default as Avatar } from './Avatar/index.js';
 export { default as Badge } from './Badge/index.js';
-export { default as Button } from './Button/index.js';
 export { default as ButtonGroup } from './ButtonGroup/index.js';
 export { default as Card } from './Card/index.js';
 export { default as Chat, ChatBubble } from './Chat/index.js';

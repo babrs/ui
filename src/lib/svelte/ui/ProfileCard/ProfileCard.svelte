@@ -56,7 +56,7 @@
 		text-align: center;
 	}
 
-	[data-theme='dark'] .profile-card {
+	:global([data-theme='dark']) .profile-card {
 		background: var(--color-bg-alt);
 	}
 

@@ -2,7 +2,7 @@
   "name": "ButtonGroup",
   "type": "component",
   "svelteVersion": 5,
-  "description": "Группа кнопок: с общими границами или растянутая по ширине контейнера.",
+  "description": "Молекула: группа кнопок. Сама назначает кнопкам атомарные классы .button и .button_* (без Svelte-обёртки у кнопки), а раскладку и склейку задаёт в своих стилях.",
   "props": [
     {
       "name": "label",
@@ -16,6 +16,12 @@
       "required": false,
       "defaultValue": true,
       "description": "Склеить кнопки в один блок"
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success'",
+      "required": false,
+      "description": "Вариант, который группа задаёт кнопкам без своего класса варианта"
     },
     {
       "name": "grow",

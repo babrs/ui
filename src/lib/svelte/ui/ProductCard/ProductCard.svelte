@@ -76,7 +76,7 @@
 			box-shadow var(--duration-slow) var(--easing-standard);
 	}
 
-	[data-theme='dark'] .product-card {
+	:global([data-theme='dark']) .product-card {
 		background: var(--color-bg-alt);
 	}
 

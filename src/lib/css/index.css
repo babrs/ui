@@ -1,7 +1,9 @@
 /**
  * Точка входа стилей Babrs UI.
- * Порядок слоёв: сброс → токены → база → утилиты.
- * Стили компонентов подключаются самими компонентами.
+ * Порядок слоёв: сброс → токены → база → атомы/компоненты → утилиты.
+ *
+ * Атомарные классы (`.button`, `.badge`, `.field*`) живут в слое components
+ * и работают в обычной разметке — Svelte-обёртка для них не обязательна.
  */
 
 @layer reset, tokens, base, components, utilities;
@@ -11,5 +13,7 @@
 @import url('./themes/darkTheme/darkTheme.css') layer(tokens);
 @import url('./global/appLayout/appLayout.css') layer(base);
 @import url('./typography/typography.css') layer(base);
+@import url('./components/buttons.css') layer(components);
+@import url('./components/badges.css') layer(components);
 @import url('./components/fields.css') layer(components);
 @import url('./utilities/utilities.css') layer(utilities);

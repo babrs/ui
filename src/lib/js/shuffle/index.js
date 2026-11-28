@@ -1,1 +1,1 @@
-export { default } from './shuffle.js';
+export { default, default as shuffle } from './shuffle.js';

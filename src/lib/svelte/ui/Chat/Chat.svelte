@@ -1,7 +1,6 @@
 <script>
 	import Avatar from '../Avatar/index.js';
 	import ChatBubble from './ChatBubble.svelte';
-	import Button from '../Button/index.js';
 	import Icon from '../Icon/index.js';
 
 	/**
@@ -118,9 +117,15 @@
 					onkeydown={handleKeydown}
 					aria-label={placeholder}
 				></textarea>
-				<Button variant="primary" iconOnly label="Отправить" disabled={!value.trim()} onclick={send}>
+				<button
+					class="button button_primary button_icon"
+					type="button"
+					aria-label="Отправить"
+					disabled={!value.trim()}
+					onclick={send}
+				>
 					<Icon name="send" size={18} />
-				</Button>
+				</button>
 			</div>
 		{/if}
 	</footer>

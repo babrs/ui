@@ -95,7 +95,6 @@
 
 <script>
 	import Modal from '../Modal/index.js';
-	import Button from '../Button/index.js';
 	import Checkbox from '../Checkbox/index.js';
 
 	const store = createConfirmStore();
@@ -120,11 +119,17 @@
 
 	{#snippet footer()}
 		{#if !store.options.alertOnly}
-			<Button variant="ghost" onclick={() => store.resolve(false)}>{store.options.cancelText ?? 'Отмена'}</Button>
+			<button class="button button_ghost" type="button" onclick={() => store.resolve(false)}>
+				{store.options.cancelText ?? 'Отмена'}
+			</button>
 		{/if}
-		<Button variant={store.options.danger ? 'danger' : 'primary'} onclick={() => store.resolve(true)}>
+		<button
+			class="button button_{store.options.danger ? 'danger' : 'primary'}"
+			type="button"
+			onclick={() => store.resolve(true)}
+		>
 			{store.options.confirmText ?? 'ОК'}
-		</Button>
+		</button>
 	{/snippet}
 </Modal>
 

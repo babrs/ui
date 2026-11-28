@@ -144,11 +144,11 @@
 		backdrop-filter: blur(4px);
 	}
 
-	[data-theme='dark'] .modal {
+	:global([data-theme='dark']) .modal {
 		background: var(--color-bg-alt);
 	}
 
-	[data-theme='dark'] .modal::backdrop {
+	:global([data-theme='dark']) .modal::backdrop {
 		background: rgb(0 0 0 / 0.7);
 	}
 

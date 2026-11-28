@@ -1,52 +1,77 @@
 <script>
 	import '$lib/css/index.css';
 	import { base } from '$app/paths';
-	import { ConfirmModal, GalleryModal, Toast, stickyDock } from '$lib/index.js';
-	import AppHeader from './__components/AppHeader/index.js';
-	import AppFooter from './__components/AppFooter/index.js';
+	import { ConfirmModal, GalleryModal, Toast } from '$lib/index.js';
+	import SiteHeader from './__components/SiteHeader/SiteHeader.svelte';
 
 	let { children } = $props();
-
-	const navItems = [
-		{ href: '#alerts', label: 'Алерты' },
-		{ href: '#typography', label: 'Типографика' },
-		{ href: '#buttons', label: 'Кнопки' },
-		{ href: '#forms', label: 'Формы' },
-		{ href: '#cards', label: 'Карточки' },
-		{ href: '#interactive', label: 'Интерактив' }
-	];
 </script>
 
 <svelte:head>
-	<title>Babrs UI — киты интерфейса</title>
+	<title>Babrs UI — атомарный кит интерфейсов</title>
 	<meta
 		name="description"
-		content="Babrs UI: библиотека атомарных Svelte 5 компонентов, дизайн-токенов и CSS для проектов Babrs."
+		content="Babrs UI: атомарные Svelte 5 компоненты, дизайн-токены, аттачи и песочница с живым предпросмотром кода."
 	/>
 	<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml" />
 </svelte:head>
 
-<AppHeader
-	brand="Babrs UI"
-	tagline="единый кит организации"
-	homeHref="{base}/"
-	{navItems}
-	{@attach stickyDock({ offset: 0 })}
-/>
+<SiteHeader />
 
-<main>
+<main class="app-main">
 	{@render children()}
 </main>
 
-<AppFooter
-	title="Babrs UI"
-	tagline="атомарные компоненты Svelte 5"
-	links={[
-		{ href: `${base}/`, label: 'Каталог' },
-		{ href: 'https://github.com/Babrs/ui', label: 'GitHub' }
-	]}
-/>
+<footer class="app-footer">
+	<div class="container app-footer__inner">
+		<span>Babrs UI · атомарная архитектура на Svelte 5</span>
+		<nav class="app-footer__links">
+			<a href="{base}/components">Компоненты</a>
+			<a href="{base}/attachments">Аттачи</a>
+			<a href="{base}/css">Стили</a>
+			<a href="https://github.com/Babrs/ui" target="_blank" rel="noreferrer">GitHub</a>
+		</nav>
+	</div>
+</footer>
 
 <Toast />
 <ConfirmModal />
 <GalleryModal />
+
+<style>
+	.app-main {
+		display: block;
+		padding-bottom: var(--space-2xl, 4rem);
+	}
+
+	.app-footer {
+		border-top: 1px solid var(--color-border);
+		background: var(--color-bg-alt);
+	}
+
+	.app-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-md);
+		padding: var(--space-lg) 0;
+		font-size: var(--font-size-sm);
+		color: var(--color-text-muted);
+	}
+
+	.app-footer__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-md);
+	}
+
+	.app-footer__links a {
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+
+	.app-footer__links a:hover {
+		color: var(--color-primary-strong);
+	}
+</style>

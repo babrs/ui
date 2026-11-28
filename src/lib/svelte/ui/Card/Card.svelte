@@ -47,7 +47,7 @@
 			transform var(--duration-slow) var(--easing-standard);
 	}
 
-	[data-theme='dark'] .card {
+	:global([data-theme='dark']) .card {
 		background: var(--color-bg-alt);
 	}
 
