@@ -10,68 +10,6 @@
 
 /** @type {Record<string, Example[]>} */
 export const examples = {
-	'buttons': [
-		{
-			id: 'variants',
-			title: 'Варианты',
-			description: 'Шесть визуальных вариантов и четыре размера — всё это классы `.button_*`.',
-			code: `<div class="flex flex-wrap gap-2">
-	<button class="button button_primary">Основная</button>
-	<button class="button button_secondary">Вторичная</button>
-	<button class="button button_outline">Контурная</button>
-	<button class="button button_ghost">Прозрачная</button>
-	<button class="button button_danger">Опасная</button>
-	<button class="button button_success">Успех</button>
-</div>
-
-<div class="flex flex-wrap gap-2 items-center">
-	<button class="button button_primary button_sm">sm</button>
-	<button class="button button_primary">md</button>
-	<button class="button button_primary button_lg">lg</button>
-	<button class="button button_primary button_xl">xl</button>
-</div>`
-		},
-		{
-			id: 'behaviour',
-			title: 'Ссылка, загрузка, блок',
-			description:
-				'Ничего компонентного не нужно: ссылка — это `<a class="button">`, загрузка — класс `button_loading` (блокирует клики и показывает спиннер), блок на всю ширину — `button_block`.',
-			code: `<script>
-	let saving = $state(false);
-
-	async function save() {
-		saving = true;
-		await new Promise((done) => setTimeout(done, 1500));
-		saving = false;
-	}
-</script>
-
-<div class="stack">
-	<a class="button button_primary" href="https://svelte.dev" target="_blank" rel="noreferrer">Ссылка-кнопка</a>
-	<button class="button button_primary" class:button_loading={saving} onclick={save}>Сохранить</button>
-	<button class="button button_outline button_block">На всю ширину</button>
-</div>`
-		},
-		{
-			id: 'atom',
-			title: 'Тот же вид без Svelte',
-			description:
-				'Ровно те же классы работают на обычном HTML — компонент не обязателен. Это и есть атомарный подход: стиль живёт в CSS, компонент добавляет только поведение.',
-			mode: 'html',
-			code: `<button class="button button_primary">Обычная кнопка</button>
-<button class="button button_outline">Контурная</button>
-<a class="button button_ghost" href="#">Ссылка</a>
-
-<hr />
-
-<!-- Тот же атом внутри своей разметки: переопределяем только нужное -->
-<div style="display: flex; gap: 0">
-	<button class="button button_primary" style="border-radius: 8px 0 0 8px">Назад</button>
-	<button class="button button_primary" style="border-radius: 0 8px 8px 0">Вперёд</button>
-</div>`
-		}
-	],
-
 	'button-group': [
 		{
 			id: 'attached',
@@ -332,6 +270,26 @@ export const examples = {
 			<small>{name}</small>
 		</span>
 	{/each}
+</div>`
+		}
+	],
+
+	'icons': [
+		{
+			id: 'sizes',
+			title: 'Размеры и цвет',
+			description:
+				'Иконка — это `<svg class="icon">` со `stroke="currentColor"`. По умолчанию 24px (`--icon-md`), модификаторы `icon_sm` (16px) и `icon_lg` (32px) работают в любой разметке, без Svelte и без пропсов.',
+			mode: 'html',
+			code: `<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+	<svg class="icon icon_sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+	<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+	<svg class="icon icon_lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:16px">
+	<svg class="icon icon_muted" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+	<svg class="icon icon_primary" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.4-7 9-7 9Z" /></svg>
 </div>`
 		}
 	],
@@ -878,6 +836,41 @@ console.log('исходный:', source);`
 	<button class="button button_outline button_lg">lg</button>
 	<button class="button button_outline button_xl">xl</button>
 	<button class="button button_primary button_loading">loading</button>
+</div>`
+		},
+		{
+			id: 'icons',
+			title: 'Кнопки с иконками',
+			description:
+				'Иконка внутри кнопки с текстом — обычный ребёнок разметки: `.button` выравнивает её по центру и задаёт зазор. Размер по умолчанию 24px (`--icon-md`), в `.button_sm` — 16px. Кнопка-иконка — `.button_icon`: квадрат по шкале контролов (sm 28px, по умолчанию 36px, lg 40px, xl 48px), без видимого текста, поэтому `aria-label` обязателен.',
+			code: `<script>
+	import { Icon } from '$lib/index.js';
+</script>
+
+<div class="flex flex-wrap items-center gap-2">
+	<button class="button button_primary">
+		<Icon name="plus" />
+		Создать
+	</button>
+	<button class="button button_outline">
+		<Icon name="download" />
+		Скачать
+	</button>
+	<button class="button button_outline">
+		Далее
+		<Icon name="chevron-right" />
+	</button>
+	<button class="button button_outline button_sm">
+		<Icon name="copy" />
+		Копировать
+	</button>
+</div>
+
+<div class="flex flex-wrap items-center gap-2">
+	<button class="button button_ghost button_icon button_sm" aria-label="Настройки"><Icon name="settings" /></button>
+	<button class="button button_outline button_icon" aria-label="Поиск"><Icon name="search" /></button>
+	<button class="button button_primary button_icon button_lg" aria-label="Добавить"><Icon name="plus" /></button>
+	<button class="button button_danger button_icon button_xl" aria-label="Удалить"><Icon name="trash" /></button>
 </div>`
 		}
 	],

@@ -9,6 +9,7 @@ import themeSource from '../js/theme/theme.svelte.js?raw';
 /** Разделы сайта: порядок в шапке и в боковой навигации. */
 export const sections = [
 	{ id: 'overview', href: '/', label: 'Обзор' },
+	{ id: 'install', href: '/install', label: 'Подключение' },
 	{ id: 'architecture', href: '/architecture', label: 'Архитектура' },
 	{ id: 'components', href: '/components', label: 'Компоненты' },
 	{ id: 'attachments', href: '/attachments', label: 'Аттачи' },

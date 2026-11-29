@@ -1,0 +1,13 @@
+{
+  "name": "Icon",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Иконка из набора кита: рисует `<svg class=\"icon\">`, цвет наследует от текста, размер берёт из токена `--icon-md` (24px). Модификаторы `icon_sm`, `icon_lg`, `icon_muted`, `icon_primary` — обычные классы, поэтому в чистом HTML достаточно того же `<svg class=\"icon\">`.",
+  "props": [
+    { "name": "name", "type": "string", "required": true, "description": "Имя иконки из набора `ICONS`: `settings`, `search`, `plus`, `download`, `trash`, `refresh`…" },
+    { "name": "size", "type": "number", "required": false, "description": "Размер в пикселях. Не задан — работает токен `--icon-md` (24px), а внутри `.button_sm` иконка сама становится 16px" },
+    { "name": "stroke", "type": "number", "required": false, "defaultValue": 2, "description": "Толщина обводки в единицах viewBox 24×24" },
+    { "name": "label", "type": "string", "required": false, "description": "Доступное имя. Без него иконка помечается `aria-hidden` и считается декоративной" },
+    { "name": "class", "type": "string", "required": false, "defaultValue": "''", "description": "Дополнительные классы: `icon_sm`, `icon_lg`, `icon_muted`, `icon_primary`" }
+  ]
+}

@@ -84,6 +84,13 @@
 	--radius-pill: 999px;
 	--radius-field: var(--radius-md);
 
+	/* Иконки: единая шкала размеров для .icon и компонента Icon */
+	--icon-xs: 0.875rem; /* 14px */
+	--icon-sm: 1rem; /* 16px */
+	--icon-md: 1.5rem; /* 24px — базовый размер */
+	--icon-lg: 2rem; /* 32px */
+	--icon-xl: 2.5rem; /* 40px */
+
 	/* ---------- Типографика ---------- */
 	--font-primary: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-display: 'Unbounded', 'DM Sans', system-ui, sans-serif;

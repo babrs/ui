@@ -1,0 +1,41 @@
+/**
+ * Атомы иконок.
+ *
+ * Иконка в ките — это обычный `<svg class="icon">` со `stroke="currentColor"`:
+ * цвет наследуется от текста, размер — от токенов (`--icon-sm/md/lg`).
+ * Компонент `Icon` рисует такой же `<svg class="icon">` и нужен только ради
+ * набора готовых путей — в чистом HTML достаточно разметки и этого класса.
+ *
+ * Правило: размер иконки не задаётся вручную атрибутами width/height, если
+ * подключены стили кита. Иначе появится третье значение мимо токенов.
+ */
+
+.icon {
+	display: block;
+	flex-shrink: 0;
+	width: var(--icon-size, var(--icon-md));
+	height: var(--icon-size, var(--icon-md));
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vertical-align: middle;
+}
+
+.icon_sm {
+	--icon-size: var(--icon-sm);
+}
+
+.icon_lg {
+	--icon-size: var(--icon-lg);
+}
+
+/* Иконка-подложка: цвет берётся из семантического токена текста. */
+.icon_muted {
+	color: var(--color-text-muted);
+}
+
+.icon_primary {
+	color: var(--color-primary);
+}

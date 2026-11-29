@@ -248,6 +248,13 @@ const cssFiles = [
 			'Глобальный атом .button и модификаторы варианта, размера и состояния. Работает на обычном <button> без Svelte.'
 	},
 	{
+		file: 'components/icons.css',
+		slug: 'icons',
+		name: 'Иконки (атом)',
+		description:
+			'Атом .icon для <svg>: 24px по умолчанию, цвет от currentColor, модификаторы .icon_sm, .icon_lg, .icon_muted, .icon_primary. Компонент Icon рисует такой же svg и нужен только ради набора готовых путей.'
+	},
+	{
 		file: 'components/badges.css',
 		slug: 'badges',
 		name: 'Бейджи (атом)',

@@ -63,8 +63,6 @@
 		border-bottom: 1px solid var(--color-border);
 		background: color-mix(in srgb, var(--color-bg) 92%, transparent);
 		backdrop-filter: blur(12px);
-		transform: translateY(var(--smart-header-shift, 0));
-		transition: transform 0.2s var(--easing-standard, ease);
 	}
 
 	:global(.topbar[data-solid]) {

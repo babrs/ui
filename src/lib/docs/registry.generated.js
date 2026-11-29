@@ -35,10 +35,11 @@ import src_29 from '$lib/css/themes/darkTheme/darkTheme.css?raw';
 import src_30 from '$lib/css/global/appLayout/appLayout.css?raw';
 import src_31 from '$lib/css/typography/typography.css?raw';
 import src_32 from '$lib/css/components/buttons.css?raw';
-import src_33 from '$lib/css/components/badges.css?raw';
-import src_34 from '$lib/css/components/fields.css?raw';
-import src_35 from '$lib/css/components/chat.css?raw';
-import src_36 from '$lib/css/utilities/utilities.css?raw';
+import src_33 from '$lib/css/components/icons.css?raw';
+import src_34 from '$lib/css/components/badges.css?raw';
+import src_35 from '$lib/css/components/fields.css?raw';
+import src_36 from '$lib/css/components/chat.css?raw';
+import src_37 from '$lib/css/utilities/utilities.css?raw';
 
 export const registry = [
 	{
@@ -82,7 +83,7 @@ export const registry = [
 		source: src_9
 	},
 	{
-		...{"slug":"icon","name":"Icon","layer":"ui","kind":"component","description":"","importPath":"import { Icon } from 'babrs-ui';","file":"src/lib/svelte/ui/Icon/Icon.svelte","props":[{"name":"name","type":"string","required":true,"defaultValue":null,"description":"Имя иконки из набора","fields":null},{"name":"label","type":"string","required":false,"defaultValue":null,"description":"Доступное имя; без него иконка декоративная","fields":null},{"name":"size","type":"number","required":false,"defaultValue":"20","description":"Размер в пикселях","fields":null},{"name":"stroke","type":"number","required":false,"defaultValue":"2","description":"Толщина обводки","fields":null}],"notes":null,"exports":2},
+		...{"slug":"icon","name":"Icon","layer":"ui","kind":"component","description":"Иконка из набора кита: рисует `<svg class=\"icon\">`, цвет наследует от текста, размер берёт из токена `--icon-md` (24px). Модификаторы `icon_sm`, `icon_lg`, `icon_muted`, `icon_primary` — обычные классы, поэтому в чистом HTML достаточно того же `<svg class=\"icon\">`.","importPath":"import { Icon } from 'babrs-ui';","file":"src/lib/svelte/ui/Icon/Icon.svelte","props":[{"name":"name","type":"string","required":true,"defaultValue":null,"description":"Имя иконки из набора `ICONS`: `settings`, `search`, `plus`, `download`, `trash`, `refresh`…","fields":null},{"name":"class: className","type":"unknown","required":false,"defaultValue":"''","description":"","fields":null},{"name":"label","type":"string","required":false,"defaultValue":null,"description":"Доступное имя. Без него иконка помечается `aria-hidden` и считается декоративной","fields":null},{"name":"size","type":"number","required":false,"defaultValue":null,"description":"Размер в пикселях. Не задан — работает токен `--icon-md` (24px), а внутри `.button_sm` иконка сама становится 16px","fields":null},{"name":"stroke","type":"number","required":false,"defaultValue":2,"description":"Толщина обводки в единицах viewBox 24×24","fields":null}],"notes":null,"exports":2},
 		source: src_10
 	},
 	{
@@ -174,20 +175,24 @@ export const registry = [
 		source: src_32
 	},
 	{
-		...{"slug":"badges","name":"Бейджи (атом)","layer":"css","kind":"styles","description":"Атом .badge с тонами и размерами — общий стиль для любых меток статуса.","importPath":"@import 'babrs-ui/styles'; /* components/badges.css */","file":"src/lib/css/components/badges.css","props":[],"cssKey":"badges"},
+		...{"slug":"icons","name":"Иконки (атом)","layer":"css","kind":"styles","description":"Атом .icon для <svg>: 24px по умолчанию, цвет от currentColor, модификаторы .icon_sm, .icon_lg, .icon_muted, .icon_primary. Компонент Icon рисует такой же svg и нужен только ради набора готовых путей.","importPath":"@import 'babrs-ui/styles'; /* components/icons.css */","file":"src/lib/css/components/icons.css","props":[],"cssKey":"icons"},
 		source: src_33
 	},
 	{
-		...{"slug":"fields","name":"Поля формы","layer":"css","kind":"styles","description":"Атомы полей: .input, .textarea, .select, .hint с состояниями _error и _success, а также .check и .switch на нативных input. Лейбл ставится на уровне родителя.","importPath":"@import 'babrs-ui/styles'; /* components/fields.css */","file":"src/lib/css/components/fields.css","props":[],"cssKey":"fields"},
+		...{"slug":"badges","name":"Бейджи (атом)","layer":"css","kind":"styles","description":"Атом .badge с тонами и размерами — общий стиль для любых меток статуса.","importPath":"@import 'babrs-ui/styles'; /* components/badges.css */","file":"src/lib/css/components/badges.css","props":[],"cssKey":"badges"},
 		source: src_34
 	},
 	{
-		...{"slug":"chat","name":"Сообщения чата (атом)","layer":"css","kind":"styles","description":"Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.","importPath":"@import 'babrs-ui/styles'; /* components/chat.css */","file":"src/lib/css/components/chat.css","props":[],"cssKey":"chat"},
+		...{"slug":"fields","name":"Поля формы","layer":"css","kind":"styles","description":"Атомы полей: .input, .textarea, .select, .hint с состояниями _error и _success, а также .check и .switch на нативных input. Лейбл ставится на уровне родителя.","importPath":"@import 'babrs-ui/styles'; /* components/fields.css */","file":"src/lib/css/components/fields.css","props":[],"cssKey":"fields"},
 		source: src_35
 	},
 	{
-		...{"slug":"utilities","name":"Утилиты раскладки","layer":"css","kind":"styles","description":"Контейнер, сетки, стек, отступы и служебные классы-помощники.","importPath":"@import 'babrs-ui/styles'; /* utilities/utilities.css */","file":"src/lib/css/utilities/utilities.css","props":[],"cssKey":"utilities"},
+		...{"slug":"chat","name":"Сообщения чата (атом)","layer":"css","kind":"styles","description":"Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.","importPath":"@import 'babrs-ui/styles'; /* components/chat.css */","file":"src/lib/css/components/chat.css","props":[],"cssKey":"chat"},
 		source: src_36
+	},
+	{
+		...{"slug":"utilities","name":"Утилиты раскладки","layer":"css","kind":"styles","description":"Контейнер, сетки, стек, отступы и служебные классы-помощники.","importPath":"@import 'babrs-ui/styles'; /* utilities/utilities.css */","file":"src/lib/css/utilities/utilities.css","props":[],"cssKey":"utilities"},
+		source: src_37
 	},
 ];
 

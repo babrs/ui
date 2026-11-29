@@ -231,10 +231,10 @@
 
 		<h3 class="demo-title">С иконками</h3>
 		<div class="demo-row">
-			<button class="button button_primary"><Icon name="plus" size={18} />Создать</button>
-			<button class="button button_outline"><Icon name="download" size={18} />Скачать</button>
-			<button class="button button_ghost button_icon" aria-label="Удалить"><Icon name="trash" size={18} /></button>
-			<button class="button button_outline button_icon" aria-label="Настроить"><Icon name="settings" size={18} /></button>
+			<button class="button button_primary"><Icon name="plus" />Создать</button>
+			<button class="button button_outline"><Icon name="download" />Скачать</button>
+			<button class="button button_ghost button_icon" aria-label="Удалить"><Icon name="trash" /></button>
+			<button class="button button_outline button_icon" aria-label="Настроить"><Icon name="settings" /></button>
 		</div>
 
 		<h3 class="demo-title">Состояния</h3>

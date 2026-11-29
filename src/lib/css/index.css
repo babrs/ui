@@ -2,7 +2,7 @@
  * Точка входа стилей Babrs UI.
  * Порядок слоёв: сброс → токены → база → атомы/компоненты → утилиты.
  *
- * Атомарные классы (`.button`, `.badge`, `.input`, `.hint`, `.chat-message`) живут в слое components
+ * Атомарные классы (`.button`, `.badge`, `.input`, `.hint`, `.icon`, `.chat-message`) живут в слое components
  * и работают в обычной разметке — Svelte-обёртка для них не обязательна.
  */
 
@@ -14,6 +14,7 @@
 @import url('./global/appLayout/appLayout.css') layer(base);
 @import url('./typography/typography.css') layer(base);
 @import url('./components/buttons.css') layer(components);
+@import url('./components/icons.css') layer(components);
 @import url('./components/badges.css') layer(components);
 @import url('./components/fields.css') layer(components);
 @import url('./components/chat.css') layer(components);

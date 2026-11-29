@@ -27,7 +27,8 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"package": "svelte-package -i src/lib -o dist",
-		"prepare": "npm run package"
+		"prepare": "npm run package",
+		"postbuild": "node scripts/copy-styles.mjs"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0"
