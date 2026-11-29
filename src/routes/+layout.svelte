@@ -16,13 +16,14 @@
 	<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml" />
 </svelte:head>
 
-<SiteHeader />
+<div class="app-shell">
+	<SiteHeader />
 
-<main class="app-main">
-	{@render children()}
-</main>
+	<main class="app-main">
+		{@render children()}
+	</main>
 
-<footer class="app-footer">
+	<footer class="app-footer">
 	<div class="container app-footer__inner">
 		<span>Babrs UI · атомарная архитектура на Svelte 5</span>
 		<nav class="app-footer__links">
@@ -31,16 +32,25 @@
 			<a href="{base}/css">Стили</a>
 			<a href="https://github.com/Babrs/ui" target="_blank" rel="noreferrer">GitHub</a>
 		</nav>
-	</div>
-</footer>
+		</div>
+	</footer>
+</div>
 
 <Toast />
 <ConfirmModal />
 <GalleryModal />
 
 <style>
+	/* Оболочка страницы: прижимает футер к низу, даже когда контента мало. */
+	.app-shell {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+	}
+
 	.app-main {
 		display: block;
+		flex: 1 0 auto;
 		padding-bottom: var(--space-2xl, 4rem);
 	}
 

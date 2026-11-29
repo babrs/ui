@@ -7,6 +7,13 @@
 	 * @property {boolean} [required]
 	 * @property {string | null} [defaultValue]
 	 * @property {string} [description]
+	 * @property {Array<Field>} [fields] - Вложенные поля объектного пропа
+	 *
+	 * @typedef {Object} Field
+	 * @property {string} name
+	 * @property {string} [type]
+	 * @property {string} [default]
+	 * @property {string} [description]
 	 *
 	 * @typedef {Object} Props
 	 * @property {Array<Row>} rows - Строки таблицы
@@ -37,7 +44,21 @@
 						</td>
 						<td><code class="api__type">{row.type ?? '—'}</code></td>
 						<td><code class="api__default">{row.defaultValue ?? '—'}</code></td>
-						<td class="api__description">{row.description || '—'}</td>
+						<td class="api__description">
+							{row.description || '—'}
+							{#if row.fields?.length}
+								<ul class="api__fields">
+									{#each row.fields as field (field.name)}
+										<li class="api__field">
+											<code class="api__name">{field.name}</code>
+											{#if field.type}<code class="api__type">{field.type}</code>{/if}
+											{#if field.default}<span class="api__field-default">= {field.default}</span>{/if}
+											{#if field.description}<span class="api__field-text">{field.description}</span>{/if}
+										</li>
+									{/each}
+								</ul>
+							{/if}
+						</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -112,6 +133,36 @@
 	.api__description {
 		color: var(--color-text-muted);
 		line-height: 1.5;
+	}
+
+	.api__fields {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.api__field {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.35rem;
+		padding-left: 0.75rem;
+		border-left: 2px solid var(--color-border);
+	}
+
+	.api__field-default {
+		font-family: var(--font-mono, ui-monospace, monospace);
+		font-size: 0.72rem;
+		color: var(--color-text-muted);
+	}
+
+	.api__field-text {
+		flex-basis: 100%;
+		font-size: var(--font-size-xs);
+		color: var(--color-text-muted);
 	}
 
 	.api__empty {

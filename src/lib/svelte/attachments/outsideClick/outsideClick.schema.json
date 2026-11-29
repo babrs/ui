@@ -1,0 +1,47 @@
+{
+  "name": "outsideClick",
+  "type": "attachment",
+  "framework": "svelte",
+  "description": "Attachment для Svelte: вызывает обработчик, когда пользователь нажимает вне узла. Один объект настроек, чистый слушатель на документе и автоматическая отписка.",
+  "parameters": [
+    {
+      "name": "options",
+      "type": "object",
+      "optional": true,
+      "default": "{}",
+      "description": "Настройки: обработчик, исключения и тип события",
+      "fields": [
+        {
+          "name": "onoutside",
+          "type": "(node: HTMLElement, event: Event) => void",
+          "optional": true,
+          "description": "Срабатывает при нажатии вне узла. Получает сам узел и исходное событие."
+        },
+        {
+          "name": "ignore",
+          "type": "string",
+          "optional": true,
+          "description": "CSS-селектор исключений: нажатие по этим элементам считается внутренним. Удобно для кнопки-триггера, которая лежит вне панели."
+        },
+        {
+          "name": "capture",
+          "type": "boolean",
+          "optional": true,
+          "default": "true",
+          "description": "Слушать в фазе перехвата — обработчик срабатывает раньше кликов внутри документа."
+        },
+        {
+          "name": "event",
+          "type": "'click' | 'pointerdown' | 'mousedown'",
+          "optional": true,
+          "default": "click",
+          "description": "Тип события, по которому ловится нажатие. pointerdown закрывает панель раньше, чем успевает сработать фокус внутри."
+        }
+      ]
+    }
+  ],
+  "returns": {
+    "type": "(node: HTMLElement) => () => void",
+    "description": "Функция-attachment для {@attach outsideClick(...)}, возвращает отписку"
+  }
+}

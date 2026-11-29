@@ -28,6 +28,10 @@
 		};
 	});
 
+	const apiTitle = $derived(
+		entry.layer === 'js' ? 'API' : entry.layer === 'attachments' ? 'Параметры' : 'Пропсы'
+	);
+
 	const rows = $derived(
 		entry.layer === 'js'
 			? entry.props
@@ -103,11 +107,22 @@
 	{/if}
 
 	<section class="doc__section">
-		<h2 class="doc__h2">{entry.layer === 'js' ? 'API' : 'Пропсы'}</h2>
+		<h2 class="doc__h2">{apiTitle}</h2>
 		{#if rows.length}
-			<PropTable {rows} nameLabel={entry.layer === 'js' ? 'Имя' : 'Проп'} />
+			<PropTable
+				{rows}
+				nameLabel={entry.layer === 'js' ? 'Имя' : entry.layer === 'attachments' ? 'Аргумент' : 'Проп'}
+			/>
 		{:else}
 			<p class="doc__note">Публичных пропсов нет: сущность работает через параметры вызова.</p>
+		{/if}
+
+		{#if entry.notes?.length}
+			<ul class="doc__notes">
+				{#each entry.notes as note (note)}
+					<li>{note}</li>
+				{/each}
+			</ul>
 		{/if}
 
 		{#if entry.returns}
@@ -219,6 +234,19 @@
 		margin: 0 0 0.5rem;
 		font-size: 1.05rem;
 		letter-spacing: 0.01em;
+	}
+
+	.doc__notes {
+		margin: 0.75rem 0 0;
+		padding: 0 0 0 1.1rem;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-sm);
+		line-height: 1.6;
+		max-width: 80ch;
+	}
+
+	.doc__notes li + li {
+		margin-top: 0.35rem;
 	}
 
 	.doc__note {

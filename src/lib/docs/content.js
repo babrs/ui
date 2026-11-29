@@ -5,7 +5,6 @@
 
 import shuffleSource from '../js/shuffle/shuffle.js?raw';
 import themeSource from '../js/theme/theme.svelte.js?raw';
-import chatBubbleSource from '../svelte/ui/Chat/ChatBubble.svelte?raw';
 
 /** Разделы сайта: порядок в шапке и в боковой навигации. */
 export const sections = [
@@ -49,7 +48,7 @@ export const componentGroups = [
 	{
 		id: 'forms',
 		title: 'Формы и ввод',
-		slugs: ['input', 'textarea', 'select', 'checkbox', 'radio', 'switch', 'stepper']
+		slugs: ['input', 'textarea', 'select', 'stepper']
 	},
 	{
 		id: 'display',
@@ -61,46 +60,11 @@ export const componentGroups = [
 		title: 'Оверлеи и обратная связь',
 		slugs: ['modal', 'confirm-modal', 'gallery-modal', 'toast']
 	},
-	{ id: 'chat', title: 'Чат', slugs: ['chat', 'chat-bubble'] }
+	{ id: 'chat', title: 'Чат', slugs: ['chat'] }
 ];
 
 /** Ручные записи слоя js: генератор не разбирает произвольные модули. */
 export const manualEntries = [
-	{
-		slug: 'chat-bubble',
-		name: 'ChatBubble',
-		layer: 'ui',
-		kind: 'component',
-		description:
-			'Пузырь сообщения чата: реплика ассистента слева с иконкой, реплика пользователя справа с подписью. Живёт и отдельно, и внутри Chat — генератор документирует по одному компоненту на папку, поэтому запись заведена вручную.',
-		importPath: "import { ChatBubble } from 'babrs-ui';",
-		file: 'src/lib/svelte/ui/Chat/ChatBubble.svelte',
-		source: chatBubbleSource,
-		props: [
-			{
-				name: 'role',
-				type: "'ai' | 'user'",
-				required: false,
-				defaultValue: "'ai'",
-				description: 'Чья реплика: ассистента (слева) или пользователя (справа)'
-			},
-			{
-				name: 'name',
-				type: 'string',
-				required: false,
-				defaultValue: "'Вы'",
-				description: 'Подпись аватара пользователя'
-			},
-			{
-				name: 'children',
-				type: 'Snippet',
-				required: false,
-				defaultValue: null,
-				description: 'Текст сообщения'
-			}
-		],
-		returns: null
-	},
 	{
 		slug: 'shuffle',
 		name: 'shuffle',

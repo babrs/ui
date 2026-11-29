@@ -1,7 +1,6 @@
 <script>
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import { smartHeader } from '$lib/index.js';
 	import { sections } from '$lib/docs/index.js';
 	import ThemeToggle from '$lib/svelte/ui/ThemeToggle/index.js';
 
@@ -15,7 +14,7 @@
 	}
 </script>
 
-<header class="topbar" {@attach smartHeader({})}>
+<header class="topbar">
 	<div class="topbar__inner container">
 		<a class="brand" href="{base}/">
 			<span class="brand__mark" aria-hidden="true">◈</span>

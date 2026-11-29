@@ -1,0 +1,30 @@
+{
+  "name": "Select",
+  "type": "component",
+  "framework": "svelte",
+  "description": "Выпадающий список: обёртка над `<select class=\"select\">` для связи значения и списка вариантов. Стрелка нарисована фоном — обёртки и иконки нет. Лейбл не рисует.",
+  "props": [
+    { "name": "value", "type": "string", "required": false, "defaultValue": "''", "description": "Выбранное значение, двусторонняя связь через `bind:value`." },
+    {
+      "name": "options",
+      "type": "Array<Option>",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Варианты списка",
+      "fields": [
+        { "name": "value", "type": "string", "description": "Значение варианта." },
+        { "name": "label", "type": "string", "description": "Подпись варианта." },
+        { "name": "disabled", "type": "boolean", "description": "Вариант недоступен для выбора." }
+      ]
+    },
+    { "name": "placeholder", "type": "string", "required": false, "description": "Пункт-заглушка с пустым значением; показывается, пока ничего не выбрано." },
+    { "name": "hint", "type": "string", "required": false, "description": "Подсказка под полем: класс `.hint`." },
+    { "name": "error", "type": "string", "required": false, "description": "Текст ошибки: включает `.select_error` и `.hint_error`." },
+    { "name": "success", "type": "string", "required": false, "description": "Текст успешной проверки: включает `.select_success` и `.hint_success`." },
+    { "name": "class", "type": "string", "required": false, "description": "Дополнительные классы контрола." }
+  ],
+  "notes": [
+    "Атрибуты `<select>` (`name`, `required`, `disabled`, `onchange`) пробрасываются на элемент.",
+    "Для нативного списка достаточно `<select class=\"select\">` — компонент нужен ради массива вариантов и подсказки."
+  ]
+}

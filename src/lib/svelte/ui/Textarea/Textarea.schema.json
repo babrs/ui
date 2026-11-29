@@ -1,0 +1,18 @@
+{
+  "name": "Textarea",
+  "type": "component",
+  "framework": "svelte",
+  "description": "Многострочное поле: обёртка над `<textarea class=\"textarea\">` для двусторонней связи и подсказки. Лейбл не рисует — поле оборачивается в `<label class=\"field\">`.",
+  "props": [
+    { "name": "value", "type": "string", "required": false, "defaultValue": "''", "description": "Значение поля, двусторонняя связь через `bind:value`." },
+    { "name": "rows", "type": "number", "required": false, "defaultValue": "3", "description": "Число строк по умолчанию." },
+    { "name": "hint", "type": "string", "required": false, "description": "Подсказка под полем: класс `.hint`." },
+    { "name": "error", "type": "string", "required": false, "description": "Текст ошибки: включает `.textarea_error` и `.hint_error`." },
+    { "name": "success", "type": "string", "required": false, "description": "Текст успешной проверки: включает `.textarea_success` и `.hint_success`." },
+    { "name": "class", "type": "string", "required": false, "description": "Дополнительные классы контрола." }
+  ],
+  "notes": [
+    "Атрибуты `<textarea>` (`name`, `placeholder`, `maxlength`, `required`) пробрасываются на элемент.",
+    "Высота задаётся классом `.textarea` и `rows`; тянуть за угол можно — `resize: vertical` уже включён."
+  ]
+}

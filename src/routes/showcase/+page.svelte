@@ -7,18 +7,14 @@
 		ButtonGroup,
 		Card,
 		Chat,
-		ChatBubble,
-		Checkbox,
 		Dropdown,
 		Icon,
 		Input,
 		Modal,
 		ProductCard,
 		ProfileCard,
-		Radio,
 		Select,
 		Stepper,
-		Switch,
 		Tabs,
 		Textarea,
 		Tooltip,
@@ -292,39 +288,61 @@
 
 		<div class="grid grid-2">
 			<div class="stack">
-				<Input label="Обычное поле" placeholder="Название путешествия" bind:value={name} />
-				<Input
-					label="С ошибкой"
-					error="Это поле обязательно для заполнения"
-					bind:value={email}
-				/>
-				<Input label="Успешная валидация" success="Email подтверждён" bind:value={phone} disabled />
-				<Select
-					label="Тип путешествия"
-					placeholder="Выберите тип"
-					bind:value={direction}
-					options={[
-						{ value: 'beach', label: 'Пляжный отдых' },
-						{ value: 'mountains', label: 'Горный туризм' },
-						{ value: 'excursion', label: 'Экскурсии' }
-					]}
-				/>
-				<Textarea label="Заметки" placeholder="Что важно учесть в поездке" bind:value={notes} />
+				<label class="field">
+					<span class="field__label">Обычное поле</span>
+					<Input placeholder="Название путешествия" bind:value={name} />
+				</label>
+				<label class="field">
+					<span class="field__label field__label_required">С ошибкой</span>
+					<Input error="Это поле обязательно для заполнения" bind:value={email} />
+				</label>
+				<label class="field">
+					<span class="field__label">Успешная валидация</span>
+					<Input success="Email подтверждён" bind:value={phone} disabled />
+				</label>
+				<label class="field">
+					<span class="field__label">Тип путешествия</span>
+					<Select
+						placeholder="Выберите тип"
+						bind:value={direction}
+						options={[
+							{ value: 'beach', label: 'Пляжный отдых' },
+							{ value: 'mountains', label: 'Горный туризм' },
+							{ value: 'excursion', label: 'Экскурсии' }
+						]}
+					/>
+				</label>
+				<label class="field">
+					<span class="field__label">Заметки</span>
+					<Textarea placeholder="Что важно учесть в поездке" bind:value={notes} />
+				</label>
 			</div>
 
 			<div class="stack">
-				<Checkbox label="Получать уведомления" bind:checked={agreed} />
-				<Checkbox label="Отключённый чекбокс" checked={false} disabled />
-				<Switch label="Тёмная тема" bind:checked={notifications} />
-				<Radio
-					label="Тип путешествия"
-					name="person"
-					bind:value={personType}
-					options={[
-						{ value: 'personal', label: 'Один человек' },
-						{ value: 'company', label: 'Компания' }
-					]}
-				/>
+				<label class="check">
+					<input type="checkbox" bind:checked={agreed} />
+					<span>Получать уведомления</span>
+				</label>
+				<label class="check">
+					<input type="checkbox" disabled />
+					<span>Отключённый чекбокс</span>
+				</label>
+				<label class="switch">
+					<input type="checkbox" role="switch" bind:checked={notifications} />
+					<span class="switch__track"></span>
+					<span>Тёмная тема</span>
+				</label>
+				<fieldset class="radio-demo">
+					<legend class="field__label">Тип путешествия</legend>
+					<label class="check">
+						<input type="radio" name="person" value="personal" bind:group={personType} />
+						<span>Один человек</span>
+					</label>
+					<label class="check">
+						<input type="radio" name="person" value="company" bind:group={personType} />
+						<span>Компания</span>
+					</label>
+				</fieldset>
 				<div class="stepper-demo">
 					<span class="field__label">Гостей</span>
 					<div class="stepper-demo__row">
@@ -462,30 +480,50 @@
 			onsend={sendChatMessage}
 			onquick={(text) => toast.info('Быстрый вопрос', text, { duration: 2500 })}
 		>
-			<ChatBubble role="ai">Привет! Я ассистент Babrs. Куда вы хотите отправиться?</ChatBubble>
-			<ChatBubble role="user">Хочу посетить Байкал зимой. Сколько стоит?</ChatBubble>
-			<ChatBubble role="ai">
-				Зимний тур на Байкал — от 62 000 ₽ на человека. В стоимость входят проживание, трансфер и ледовые экскурсии.
-			</ChatBubble>
+			<div class="chat-message chat-message_ai">
+				<span class="chat-message__avatar" aria-hidden="true"><Icon name="sparkles" size={16} /></span>
+				<div class="chat-message__bubble">Привет! Я ассистент Babrs. Куда вы хотите отправиться?</div>
+			</div>
+			<div class="chat-message chat-message_user">
+				<span class="chat-message__avatar" aria-hidden="true">Вы</span>
+				<div class="chat-message__bubble">Хочу посетить Байкал зимой. Сколько стоит?</div>
+			</div>
+			<div class="chat-message chat-message_ai">
+				<span class="chat-message__avatar" aria-hidden="true"><Icon name="sparkles" size={16} /></span>
+				<div class="chat-message__bubble">
+					Зимний тур на Байкал — от 62 000 ₽ на человека. В стоимость входят проживание, трансфер и ледовые экскурсии.
+				</div>
+			</div>
 		</Chat>
 	</section>
 </div>
 
 <Modal bind:open={formOpen} title="Новое путешествие" description="Заполните основные параметры поездки." size="lg">
 	<div class="modal-form">
-		<Input label="Название" placeholder="Например, Байкал в феврале" />
-		<Input label="Направление" placeholder="Иркутск → Ольхон" />
-		<Select
-			label="Тип путешествия"
-			placeholder="Выберите тип"
-			options={[
+		<label class="field">
+			<span class="field__label">Название</span>
+			<Input placeholder="Например, Байкал в феврале" />
+		</label>
+		<label class="field">
+			<span class="field__label">Направление</span>
+			<Input placeholder="Иркутск → Ольхон" />
+		</label>
+		<label class="field">
+			<span class="field__label">Тип путешествия</span>
+			<Select
+				placeholder="Выберите тип"
+				options={[
 				{ value: 'beach', label: 'Пляжный отдых' },
 				{ value: 'mountains', label: 'Горный туризм' },
 				{ value: 'excursion', label: 'Экскурсионный тур' },
-				{ value: 'safari', label: 'Сафари' }
-			]}
-		/>
-		<Textarea label="Заметки" rows={3} placeholder="Пожелания и ограничения" />
+					{ value: 'safari', label: 'Сафари' }
+				]}
+			/>
+		</label>
+		<label class="field">
+			<span class="field__label">Заметки</span>
+			<Textarea rows={3} placeholder="Пожелания и ограничения" />
+		</label>
 	</div>
 
 	{#snippet footer()}
@@ -607,6 +645,15 @@
 		color: var(--color-text-muted);
 		background: transparent;
 		padding: 0;
+	}
+
+	.radio-demo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+		margin: 0;
+		padding: 0;
+		border: none;
 	}
 
 	.stepper-demo {

@@ -95,7 +95,6 @@
 
 <script>
 	import Modal from '../Modal/index.js';
-	import Checkbox from '../Checkbox/index.js';
 
 	const store = createConfirmStore();
 
@@ -113,7 +112,10 @@
 
 	{#if store.options.checkboxLabel}
 		<div class="confirm__checkbox">
-			<Checkbox bind:checked={store.checked} label={store.options.checkboxLabel} />
+			<label class="check">
+				<input type="checkbox" bind:checked={store.checked} />
+				<span>{store.options.checkboxLabel}</span>
+			</label>
 		</div>
 	{/if}
 

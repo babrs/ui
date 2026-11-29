@@ -132,7 +132,8 @@ for (const dirName of fs.readdirSync(uiDir).sort()) {
 				type: fromSchema?.type ?? meta.type ?? 'unknown',
 				required: fromSchema ? Boolean(fromSchema.required) : !meta.optional && prop.defaultValue === undefined,
 				defaultValue: fromSchema?.defaultValue ?? prop.defaultValue ?? null,
-				description: fromSchema?.description ?? meta.description ?? ''
+				description: fromSchema?.description ?? meta.description ?? '',
+				fields: fromSchema?.fields ?? null
 			};
 		})
 		.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
@@ -147,6 +148,7 @@ for (const dirName of fs.readdirSync(uiDir).sort()) {
 		file: path.relative(ROOT, file),
 		sourceImport: `$lib/svelte/ui/${dirName}/${dirName}.svelte?raw`,
 		props,
+		notes: schema?.notes ?? null,
 		exports: (fs.readFileSync(path.join(dir, 'index.js'), 'utf8').match(/export\s+(?:default|\{[^}]*\})/g) ?? []).length
 	});
 }
@@ -168,7 +170,8 @@ for (const dirName of fs.readdirSync(attDir).sort()) {
 			type: item.type,
 			required: !item.optional,
 			defaultValue: item.default ?? null,
-			description: item.description ?? ''
+			description: item.description ?? '',
+			fields: item.fields ?? null
 		})) ??
 		[
 			{
@@ -190,6 +193,7 @@ for (const dirName of fs.readdirSync(attDir).sort()) {
 		file: path.relative(ROOT, file),
 		sourceImport: `$lib/svelte/attachments/${dirName}/${dirName}.js?raw`,
 		props: params,
+		notes: schema?.notes ?? null,
 		returns: schema?.returns ?? null
 	});
 }
@@ -254,7 +258,14 @@ const cssFiles = [
 		slug: 'fields',
 		name: 'Поля формы',
 		description:
-			'Слой .field*: инпут, textarea, select, чекбокс, радио и свитч получают единый вид без обёрток-компонентов.'
+			'Атомы полей: .input, .textarea, .select, .hint с состояниями _error и _success, а также .check и .switch на нативных input. Лейбл ставится на уровне родителя.'
+	},
+	{
+		file: 'components/chat.css',
+		slug: 'chat',
+		name: 'Сообщения чата (атом)',
+		description:
+			'Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.'
 	},
 	{
 		file: 'utilities/utilities.css',

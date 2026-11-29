@@ -199,8 +199,10 @@ export const examples = {
 		{
 			id: 'full',
 			title: 'Чат с быстрыми ответами',
+			description:
+				'Реплики собираются обычной разметкой: `.chat-message`, `.chat-message_ai` и `.chat-message_user` — атомы из CSS-слоя, отдельного компонента на пузырь больше нет.',
 			code: `<script>
-	import { Chat } from '$lib/index.js';
+	import { Chat, Icon } from '$lib/index.js';
 
 	let messages = $state([{ role: 'ai', text: 'Чем помочь с поездкой?' }]);
 
@@ -223,46 +225,17 @@ export const examples = {
 >
 	{#each messages as message, index (index)}
 		<div class="chat-message chat-message_{message.role}">
+			<span class="chat-message__avatar" aria-hidden="true">
+				{#if message.role === 'ai'}
+					<Icon name="sparkles" size={16} />
+				{:else}
+					Вы
+				{/if}
+			</span>
 			<div class="chat-message__bubble">{message.text}</div>
 		</div>
 	{/each}
 </Chat>`
-		}
-	],
-
-	'chat-bubble': [
-		{
-			id: 'roles',
-			title: 'Реплики диалога',
-			description: '`role` разводит сообщения по сторонам: ассистент слева, пользователь справа.',
-			code: `<script>
-	import { ChatBubble } from '$lib/index.js';
-</script>
-
-<div class="stack" style="align-items:stretch">
-	<ChatBubble role="ai">Подобрал три варианта на май.</ChatBubble>
-	<ChatBubble role="user">Покажи самый дешёвый</ChatBubble>
-	<ChatBubble role="ai">Вот он — 82 000 ₽, вылет 12 мая.</ChatBubble>
-</div>`
-		}
-	],
-
-	'checkbox': [
-		{
-			id: 'basic',
-			title: 'Связывание значения',
-			code: `<script>
-	import { Checkbox } from '$lib/index.js';
-	let agree = $state(true);
-</script>
-
-<div class="stack">
-	<Checkbox bind:checked={agree} label="Согласен с условиями" />
-	<Checkbox bind:checked={agree}>Метка как сниппет</Checkbox>
-	<Checkbox disabled label="Недоступный пункт" />
-	<Checkbox checked={!agree} label="Инвертированный" />
-	<p>Состояние: {agree}</p>
-</div>`
 		}
 	],
 
@@ -318,17 +291,27 @@ export const examples = {
 		{
 			id: 'gallery',
 			title: 'Галерея по клику',
+			description:
+				'`gallery.open(items, index)` открывает лайтбокс в любом месте приложения: сам компонент смонтирован один раз в корневом лейауте.',
 			code: `<script>
 	import { gallery } from '$lib/index.js';
 
 	const photos = [
-		{ src: 'https://picsum.photos/id/1015/900/600', title: 'Река' },
-		{ src: 'https://picsum.photos/id/1016/900/600', title: 'Каньон' },
-		{ src: 'https://picsum.photos/id/1018/900/600', title: 'Долина' }
+		{ src: 'https://picsum.photos/id/1015/1200/800', alt: 'Река в горах' },
+		{ src: 'https://picsum.photos/id/1016/1200/800', alt: 'Каньон' },
+		{ src: 'https://picsum.photos/id/1018/1200/800', alt: 'Долина' }
 	];
 </script>
 
-<button class="button button_primary" onclick={() => gallery(photos, 0)}>Открыть галерею</button>`
+<div class="flex flex-wrap gap-2">
+	{#each photos as photo, index (photo.src)}
+		<button class="button button_outline" type="button" onclick={() => gallery.open(photos, index)}>
+			Фото {index + 1}
+		</button>
+	{/each}
+</div>
+
+<p class="hint">Стрелки листают, Esc закрывает.</p>`
 		}
 	],
 
@@ -355,19 +338,52 @@ export const examples = {
 
 	'input': [
 		{
-			id: 'states',
-			title: 'Состояния поля',
+			id: 'field',
+			title: 'Поле и лейбл родителя',
+			description:
+				'Компонент не рисует лейбл: оберните контрол в `<label class="field">`. Так же оформляется и нативный `<input>`.',
 			code: `<script>
 	import { Input } from '$lib/index.js';
+
 	let email = $state('');
 </script>
 
-<div class="stack">
-	<Input label="Почта" placeholder="you@example.com" bind:value={email} hint="Пришлём подтверждение" />
-	<Input label="Телефон" placeholder="+7 900 000-00-00" error="Неверный формат" />
-	<Input label="Город" value="Казань" success="Доставка доступна" />
-	<Input label="Недоступное" disabled value="—" />
-	<p>Введено: {email || '—'}</p>
+<label class="field">
+	<span class="field__label">Почта</span>
+	<Input type="email" placeholder="you@example.com" bind:value={email} hint="Пришлём подтверждение" />
+</label>
+
+<label class="field">
+	<span class="field__label">Телефон</span>
+	<input class="input" placeholder="+7 900 000-00-00" />
+	<p class="hint">Тот же вид без компонента</p>
+</label>
+
+<p class="hint">Введено: {email || '—'}</p>`
+		},
+		{
+			id: 'states',
+			title: 'Ошибка и успех',
+			description:
+				'`error` включает `input_error` и `hint_error`, `success` — `input_success` и `hint_success`. Нативные классы работают точно так же.',
+			code: `<div class="stack">
+	<label class="field">
+		<span class="field__label">Почта</span>
+		<input class="input input_error" value="почта-без-собаки" />
+		<p class="hint hint_error">Неверный формат адреса</p>
+	</label>
+
+	<label class="field">
+		<span class="field__label">Город</span>
+		<input class="input input_success" value="Казань" />
+		<p class="hint hint_success">Доставка доступна</p>
+	</label>
+
+	<label class="field">
+		<span class="field__label">Недоступное</span>
+		<input class="input" value="—" disabled />
+		<p class="hint">Поле выключено</p>
+	</label>
 </div>`
 		}
 	],
@@ -457,40 +473,21 @@ export const examples = {
 		}
 	],
 
-	'radio': [
-		{
-			id: 'group',
-			title: 'Группа выбора',
-			code: `<script>
-	import { Radio } from '$lib/index.js';
-	let speed = $state('normal');
-</script>
-
-<Radio
-	label="Скорость анимации"
-	bind:value={speed}
-	options={[
-		{ value: 'slow', label: 'Медленно' },
-		{ value: 'normal', label: 'Обычно' },
-		{ value: 'fast', label: 'Быстро' }
-	]}
-/>
-<p>Выбрано: {speed}</p>`
-		}
-	],
-
 	'select': [
 		{
 			id: 'basic',
 			title: 'Выпадающий список',
+			description:
+				'Стрелка нарисована фоном `.select`: обёртки и иконки нет, вид не зависит от браузера.',
 			code: `<script>
 	import { Select } from '$lib/index.js';
+
 	let city = $state('');
 </script>
 
-<div class="stack">
+<label class="field">
+	<span class="field__label">Город</span>
 	<Select
-		label="Город"
 		placeholder="Выберите город"
 		bind:value={city}
 		options={[
@@ -500,8 +497,17 @@ export const examples = {
 		]}
 		hint="Влияет на стоимость доставки"
 	/>
-	<p>Код: {city || '—'}</p>
-</div>`
+</label>
+
+<label class="field">
+	<span class="field__label">Нативный селект</span>
+	<select class="select">
+		<option>Один</option>
+		<option>Два</option>
+	</select>
+</label>
+
+<p class="hint">Код: {city || '—'}</p>`
 		}
 	],
 
@@ -521,23 +527,6 @@ export const examples = {
 </div>
 
 <p>Итого гостей: {adult + child}</p>`
-		}
-	],
-
-	'switch': [
-		{
-			id: 'toggle',
-			title: 'Переключатель',
-			code: `<script>
-	import { Switch } from '$lib/index.js';
-	let notify = $state(true);
-</script>
-
-<div class="stack">
-	<Switch bind:checked={notify} label="Уведомления о ценах" />
-	<Switch checked={false} disabled label="Недоступный переключатель" />
-	<p>Уведомления: {notify ? 'включены' : 'выключены'}</p>
-</div>`
 		}
 	],
 
@@ -590,20 +579,23 @@ export const examples = {
 		{
 			id: 'basic',
 			title: 'Многострочное поле',
+			description: 'Лейбл снаружи, подсказка и счётчик — на родителе.',
 			code: `<script>
 	import { Textarea } from '$lib/index.js';
+
 	let message = $state('');
 </script>
 
-<Textarea
-	label="Комментарий"
-	placeholder="Что учесть при планировании?"
-	rows={4}
-	maxlength={280}
-	bind:value={message}
-	hint="До 280 символов"
-/>
-<p>{message.length} / 280</p>`
+<label class="field">
+	<span class="field__label">Комментарий</span>
+	<Textarea
+		placeholder="Что учесть при планировании?"
+		rows={4}
+		maxlength={280}
+		bind:value={message}
+	/>
+	<p class="hint">{message.length} / 280</p>
+</label>`
 		}
 	],
 
@@ -720,55 +712,24 @@ export const examples = {
 </style>`
 		}
 	],
-	'smart-header': [
-		{
-			id: 'header',
-			title: 'Умный хэдер',
-			description: 'Прячется при скролле вниз, появляется при скролле вверх и добавляет `data-solid`.',
-			code: `<script>
-	import { smartHeader } from '$lib/index.js';
-</script>
-
-<div style="height:240px;overflow:auto;border:1px solid var(--color-border);border-radius:12px">
-	<header class="site-header-demo" {@attach smartHeader({ topOffset: 0 })}>
-		Умный хэдер
-	</header>
-	<div style="padding:1rem;display:grid;gap:12px">
-		{#each Array.from({ length: 20 }) as _, i (i)}
-			<p>Блок {i + 1}</p>
-		{/each}
-	</div>
-</div>
-
-<style>
-	.site-header-demo {
-		position: sticky;
-		top: 0;
-		z-index: 2;
-		padding: 0.75rem 1rem;
-		background: var(--color-card);
-		border-bottom: 1px solid var(--color-border);
-		transform: translateY(var(--smart-header-shift, 0));
-		transition: transform 0.2s ease;
-	}
-</style>`
-		}
-	],
 	'pull-direction': [
 		{
 			id: 'swipe',
 			title: 'Распознавание свайпа',
-			description: 'Протяните мышью или пальцем по области — направление печатается в консоль.',
+			description:
+				'Один объект настроек, как у остальных аттачей: обработчик приходит полем `onswipe`. Протяните мышью или пальцем по области.',
 			code: `<script>
 	import { pullDirection } from '$lib/index.js';
 
 	let direction = $state('—');
+
+	const swipe = pullDirection({
+		onswipe: (detail) => (direction = detail.direction),
+		threshold: 20
+	});
 </script>
 
-<div
-	class="pull-demo"
-	{@attach pullDirection((detail) => (direction = detail.direction), { threshold: 20 })}
->
+<div class="pull-demo" {@attach swipe}>
 	<div>Свайп: <strong>{direction}</strong></div>
 </div>
 
@@ -779,14 +740,67 @@ export const examples = {
 		height: 180px;
 		border: 2px dashed var(--color-border);
 		border-radius: 12px;
-		touch-action: none;
 		user-select: none;
 	}
 </style>`
 		}
 	],
 
-	/* ── JS-модули ──────────────────────────────────────────── */
+	'outside-click': [
+		{
+			id: 'panel',
+			title: 'Закрытие по клику мимо',
+			description:
+				'Аттач вешает один слушатель на документ и снимает его вместе с узлом. Клик по собственному триггеру не считается «мимо» — для этого есть `ignore`.',
+			code: `<script>
+	import { outsideClick } from '$lib/index.js';
+
+	let open = $state(false);
+	let hits = $state(0);
+
+	const dismiss = outsideClick({
+		onoutside: () => {
+			if (!open) return;
+			open = false;
+			hits += 1;
+		},
+		ignore: '.oc-trigger'
+	});
+</script>
+
+<div class="oc-demo">
+	<button class="button button_outline oc-trigger" onclick={() => (open = !open)}>
+		{open ? 'Скрыть панель' : 'Открыть панель'}
+	</button>
+
+	{#if open}
+		<div class="oc-panel" {@attach dismiss}>
+			Панель закроется, если нажать в любом месте вне её.
+		</div>
+	{/if}
+
+	<p class="hint hint_success">Закрытий по клику мимо: {hits}</p>
+</div>
+
+<style>
+	.oc-demo {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		padding: 1rem;
+		border: 2px dashed var(--color-border);
+		border-radius: 12px;
+	}
+	.oc-panel {
+		padding: 0.75rem 1rem;
+		background: var(--color-bg-alt);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+	}
+</style>`
+		}
+	],
+
 	'shuffle': [
 		{
 			id: 'run',
@@ -883,22 +897,103 @@ console.log('исходный:', source);`
 	fields: [
 		{
 			id: 'atom',
-			title: 'Поле без обёртки',
+			title: 'Поле: подпись, контрол, подсказка',
 			mode: 'html',
 			code: `<label class="field">
 	<span class="field__label field__label_required">Почта</span>
-	<span class="field__control">
-		<input class="field__input" type="email" placeholder="you@example.com" />
-	</span>
-	<span class="field__hint">Пришлём подтверждение</span>
+	<input class="input" type="email" placeholder="you@example.com" />
+	<span class="hint">Пришлём подтверждение</span>
 </label>
 
 <label class="field">
 	<span class="field__label">Комментарий</span>
-	<textarea class="field__textarea" rows="3"></textarea>
+	<textarea class="textarea" rows="3"></textarea>
+</label>
+
+<label class="field">
+	<span class="field__label">Город</span>
+	<select class="select">
+		<option>Москва</option>
+		<option>Казань</option>
+	</select>
 </label>`
+		},
+		{
+			id: 'states',
+			title: 'Ошибка и успех',
+			mode: 'html',
+			code: `<label class="field">
+	<span class="field__label">Телефон</span>
+	<input class="input input_error" value="+7 900" />
+	<span class="hint hint_error">Не хватает цифр</span>
+</label>
+
+<label class="field">
+	<span class="field__label">Город</span>
+	<input class="input input_success" value="Казань" />
+	<span class="hint hint_success">Доставка доступна</span>
+</label>
+
+<label class="field">
+	<span class="field__label">Недоступное</span>
+	<input class="input" value="—" disabled />
+	<span class="hint">Поле выключено</span>
+</label>`
+		},
+		{
+			id: 'checks',
+			title: 'Флажок, радио, переключатель',
+			mode: 'html',
+			code: `<div class="stack">
+	<label class="check">
+		<input type="checkbox" checked />
+		<span>Получать уведомления</span>
+	</label>
+
+	<label class="check">
+		<input type="checkbox" disabled />
+		<span>Недоступный пункт</span>
+	</label>
+
+	<div class="stack">
+		<label class="check"><input type="radio" name="trip" checked /> Один человек</label>
+		<label class="check"><input type="radio" name="trip" /> Компания</label>
+	</div>
+
+	<label class="switch">
+		<input type="checkbox" role="switch" checked />
+		<span class="switch__track"></span>
+		<span>Тёмная тема</span>
+	</label>
+</div>`
 		}
 	],
+
+	chat: [
+		{
+			id: 'bubbles',
+			title: 'Реплики диалога',
+			mode: 'html',
+			code: `<div class="stack">
+	<div class="chat-message chat-message_ai">
+		<span class="chat-message__avatar" aria-hidden="true">AI</span>
+		<div class="chat-message__bubble">Подобрал три варианта на май.</div>
+	</div>
+
+	<div class="chat-message chat-message_user">
+		<span class="chat-message__avatar" aria-hidden="true">Вы</span>
+		<div class="chat-message__bubble">Покажи самый дешёвый</div>
+	</div>
+
+	<div class="chat-message chat-message_ai">
+		<span class="chat-message__avatar" aria-hidden="true">AI</span>
+		<div class="chat-message__bubble">Вот он — 82 000 ₽, вылет 12 мая.</div>
+	</div>
+</div>`
+		}
+	],
+
+
 	utilities: [
 		{
 			id: 'grid',

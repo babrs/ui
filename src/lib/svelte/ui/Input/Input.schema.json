@@ -1,0 +1,18 @@
+{
+  "name": "Input",
+  "type": "component",
+  "framework": "svelte",
+  "description": "Строка ввода: обёртка над `<input class=\"input\">` для двусторонней связи и подсказки под полем. Лейбл не рисует — поле оборачивается в `<label class=\"field\">` на уровне родителя.",
+  "props": [
+    { "name": "value", "type": "string", "required": false, "defaultValue": "''", "description": "Значение поля, двусторонняя связь через `bind:value`." },
+    { "name": "type", "type": "string", "required": false, "defaultValue": "'text'", "description": "Тип поля: text, email, password, search, number, tel, url." },
+    { "name": "hint", "type": "string", "required": false, "description": "Подсказка под полем: класс `.hint`." },
+    { "name": "error", "type": "string", "required": false, "description": "Текст ошибки: включает `.input_error` и `.hint_error`, ставит `aria-invalid`." },
+    { "name": "success", "type": "string", "required": false, "description": "Текст успешной проверки: включает `.input_success` и `.hint_success`. Игнорируется при `error`." },
+    { "name": "class", "type": "string", "required": false, "description": "Дополнительные классы контрола, дописываются к `.input`." }
+  ],
+  "notes": [
+    "Атрибуты `<input>` (`name`, `placeholder`, `required`, `disabled`, `autocomplete`, `oninput` и остальные) пробрасываются на элемент как есть.",
+    "Если подсказка не нужна, вместо компонента можно писать `<input class=\"input\">` — вид тот же."
+  ]
+}

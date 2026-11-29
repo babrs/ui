@@ -2,10 +2,16 @@
 	import Icon from '../Icon/index.js';
 
 	/**
+	 * Приватный подкомпонент чата: реплика с аватаром и пузырём.
+	 *
+	 * Собственных стилей у него нет — вид задают атомы `.chat-message`,
+	 * `.chat-message_ai` и `.chat-message_user` из CSS-слоя библиотеки.
+	 * Поэтому же реплики можно собирать обычной разметкой в `<Chat>`.
+	 *
 	 * @typedef {Object} Props
 	 * @property {'ai' | 'user'} [role] - Чья реплика: ассистента (слева) или пользователя (справа)
 	 * @property {string} [name] - Подпись аватара пользователя, по умолчанию «Вы»
-	 * @property {import('svelte').Snippet} [children] - Текст сообщения
+	 * @property {import('svelte').Snippet} [children] - Содержимое пузыря
 	 */
 
 	/** @type {Props} */
@@ -24,55 +30,3 @@
 		{@render children?.()}
 	</div>
 </div>
-
-<style>
-	.chat-message {
-		display: flex;
-		align-items: flex-end;
-		gap: 0.75rem;
-		max-width: 85%;
-	}
-
-	.chat-message_user {
-		align-self: flex-end;
-		flex-direction: row-reverse;
-	}
-
-	.chat-message__avatar {
-		display: flex;
-		flex-shrink: 0;
-		align-items: center;
-		justify-content: center;
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		background: var(--color-bg-alt);
-		color: var(--color-text);
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-semibold);
-	}
-
-	.chat-message_ai .chat-message__avatar {
-		background: var(--color-primary);
-		color: var(--color-on-primary);
-	}
-
-	.chat-message__bubble {
-		padding: 0.75rem 1rem;
-		border-radius: var(--radius-lg);
-		font-size: var(--font-size-sm);
-		line-height: 1.4;
-	}
-
-	.chat-message_ai .chat-message__bubble {
-		border-top-left-radius: 4px;
-		background: var(--color-bg-alt);
-		color: var(--color-text);
-	}
-
-	.chat-message_user .chat-message__bubble {
-		border-top-right-radius: 4px;
-		background: var(--color-primary);
-		color: var(--color-on-primary);
-	}
-</style>

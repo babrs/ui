@@ -1,62 +1,50 @@
 <script>
 	/**
+	 * Тонкая обёртка над `<textarea class="textarea">`: связывает значение
+	 * и размечает подсказку. Лейбл не рисует — оберните поле в `<label class="field">`.
+	 *
 	 * @typedef {Object} Props
-	 * @property {string} [label] - Подпись поля
-	 * @property {string} [id] - Идентификатор поля
 	 * @property {string} [value] - Значение (двусторонняя связь)
-	 * @property {string} [name] - Имя поля в форме
-	 * @property {string} [placeholder] - Плейсхолдер
 	 * @property {number} [rows] - Число строк
 	 * @property {string} [hint] - Подсказка под полем
-	 * @property {string} [error] - Текст ошибки
-	 * @property {boolean} [disabled] - Недоступно для ввода
-	 * @property {boolean} [required] - Обязательное поле
-	 * @property {number} [maxlength] - Ограничение длины
+	 * @property {string} [error] - Текст ошибки; включает `textarea_error` и `hint_error`
+	 * @property {string} [success] - Текст успешной проверки; включает `textarea_success`
+	 * @property {string} [class] - Дополнительные классы контрола
 	 */
 
 	const uid = $props.id();
 
 	/** @type {Props} */
 	let {
-		label,
-		id = uid,
 		value = $bindable(''),
-		name,
-		placeholder,
 		rows = 3,
 		hint,
 		error,
-		disabled = false,
-		required = false,
-		maxlength,
+		success,
+		class: className = '',
 		...rest
 	} = $props();
+
+	const describedBy = $derived(
+		error ? `${uid}-error` : success ? `${uid}-success` : hint ? `${uid}-hint` : undefined
+	);
 </script>
 
-<div class="field">
-	{#if label}
-		<label class="field__label" class:field__label_required={required} for={id}>{label}</label>
-	{/if}
+<textarea
+	class="textarea {className}"
+	class:textarea_error={Boolean(error)}
+	class:textarea_success={Boolean(success) && !error}
+	{rows}
+	bind:value
+	aria-invalid={error ? 'true' : undefined}
+	aria-describedby={describedBy}
+	{...rest}
+></textarea>
 
-	<textarea
-		{id}
-		class="field__textarea"
-		class:field__textarea_error={Boolean(error)}
-		{name}
-		{placeholder}
-		{rows}
-		{disabled}
-		{required}
-		{maxlength}
-		bind:value
-		aria-invalid={error ? 'true' : undefined}
-		aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-		{...rest}
-	></textarea>
-
-	{#if error}
-		<p class="field__error" id="{id}-error">{error}</p>
-	{:else if hint}
-		<p class="field__hint" id="{id}-hint">{hint}</p>
-	{/if}
-</div>
+{#if error}
+	<p class="hint hint_error" id="{uid}-error">{error}</p>
+{:else if success}
+	<p class="hint hint_success" id="{uid}-success">{success}</p>
+{:else if hint}
+	<p class="hint" id="{uid}-hint">{hint}</p>
+{/if}

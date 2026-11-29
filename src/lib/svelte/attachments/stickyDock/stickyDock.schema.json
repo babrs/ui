@@ -1,10 +1,35 @@
 {
   "name": "stickyDock",
-  "type": "utility",
-  "framework": "vanilla-js",
-  "description": "Attachment для Svelte: липкая панель прячется при прокрутке вниз и появляется при прокрутке вверх.",
+  "type": "attachment",
+  "framework": "svelte",
+  "description": "Attachment для Svelte: липкая панель прячется при прокрутке вниз и появляется при прокрутке вверх. Принимает один объект настроек.",
   "parameters": [
-    { "name": "options", "type": "object", "optional": true, "default": "{}", "description": "side: 'top' | 'bottom' (по умолчанию 'top'); offset: число или строка CSS (по умолчанию 0)" }
+    {
+      "name": "options",
+      "type": "object",
+      "optional": true,
+      "default": "{}",
+      "description": "Сторона прилипания и отступ от края",
+      "fields": [
+        {
+          "name": "side",
+          "type": "'top' | 'bottom'",
+          "optional": true,
+          "default": "top",
+          "description": "К какому краю прилипает панель. bottom удобен для мобильных таб-баров."
+        },
+        {
+          "name": "offset",
+          "type": "number | string",
+          "optional": true,
+          "default": "0",
+          "description": "Отступ от края: число в пикселях или любое CSS-значение строкой, например '4rem'."
+        }
+      ]
+    }
   ],
-  "returns": { "type": "function", "description": "Функция-attachment для {@attach stickyDock(...)}" }
+  "returns": {
+    "type": "(node: HTMLElement) => (() => void) | undefined",
+    "description": "Функция-attachment для {@attach stickyDock(...)}, возвращает отписку"
+  }
 }

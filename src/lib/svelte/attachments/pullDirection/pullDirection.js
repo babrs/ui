@@ -40,18 +40,24 @@ function getDirection(dx, dy, threshold) {
 
 /**
  * Attachment: распознаёт свайп по узлу и вызывает обработчик с направлением.
- * @param {(detail: { direction: string, dx: number, dy: number, axis: string, input: string, originalEvent: Event }) => void} handler - Вызывается при смене направления жеста
- * @param {{ threshold?: number, continuous?: boolean, preventScroll?: boolean, touchAction?: string | false, ignore?: string }} [options] - Настройки распознавания
- * @returns {(node: HTMLElement) => () => void} Функция-attachment для `{@attach ...}`
+ * Принимает один объект настроек — как и остальные аттачи библиотеки.
+ * @param {Object} [options] - Настройки распознавания
+ * @param {(detail: { direction: string, dx: number, dy: number, axis: string, input: string, originalEvent: Event }) => void} [options.onswipe] - Вызывается при смене направления жеста
+ * @param {number} [options.threshold] - Минимальное смещение в пикселях
+ * @param {boolean} [options.continuous] - Вызывать обработчик на каждое движение, а не только на смену направления
+ * @param {boolean} [options.preventScroll] - Гасить прокрутку во время жеста
+ * @param {string | false} [options.touchAction] - Значение CSS touch-action; false — не трогать стиль
+ * @param {string} [options.ignore] - Селектор элементов, с которых жест не начинается
+ * @returns {(node: HTMLElement) => () => void} Функция-attachment для `{@attach pullDirection(...)}`
  */
-export default function pullDirection(handler, options = {}) {
-	const {
-		threshold = 12,
-		continuous = false,
-		preventScroll = true,
-		touchAction = 'none',
-		ignore = IGNORE
-	} = options;
+export default function pullDirection({
+	onswipe,
+	threshold = 12,
+	continuous = false,
+	preventScroll = true,
+	touchAction = 'none',
+	ignore = IGNORE
+} = {}) {
 
 	return (node) => {
 		const type = detectType();
@@ -132,7 +138,7 @@ export default function pullDirection(handler, options = {}) {
 
 			state.last = direction;
 
-			handler({
+			onswipe?.({
 				direction,
 				dx,
 				dy,
