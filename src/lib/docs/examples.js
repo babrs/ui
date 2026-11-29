@@ -533,6 +533,50 @@ export const examples = {
 		}
 	],
 
+	'switch': [
+		{
+			id: 'states',
+			title: 'Состояния переключателя',
+			description:
+				'Нативного `<input type="switch">` нет: компонент связывает чекбокс с `role="switch"` и трек-атомом `.switch`, а состояние отдаёт через `bind:checked`.',
+			code: `<script>
+	import { Switch } from '$lib/index.js';
+
+	let notifications = $state(true);
+	let digest = $state(false);
+</script>
+
+<div class="stack">
+	<Switch label="Уведомления" description="Письма о новых заказах" bind:checked={notifications} />
+	<Switch label="Дайджест раз в неделю" bind:checked={digest} />
+	<Switch label="Отключено" disabled checked />
+	<Switch label="Без подписи" ariaLabel="Тёмная тема" />
+</div>
+
+<p class="hint">Уведомления: {notifications ? 'вкл' : 'выкл'}</p>`
+		},
+		{
+			id: 'atom',
+			title: 'Без JS: атом на чистой разметке',
+			mode: 'html',
+			description:
+				'Если состояние не нужно в коде, компонент не требуется: вид задаёт атом `.switch` из fields.css.',
+			code: `<div class="stack">
+	<label class="switch">
+		<input type="checkbox" role="switch" checked />
+		<span class="switch__track"></span>
+		<span>Уведомления</span>
+	</label>
+
+	<label class="switch">
+		<input type="checkbox" role="switch" />
+		<span class="switch__track"></span>
+		<span>Дайджест</span>
+	</label>
+</div>`
+		}
+	],
+
 	'textarea': [
 		{
 			id: 'basic',
@@ -967,20 +1011,29 @@ console.log('исходный:', source);`
 			id: 'bubbles',
 			title: 'Реплики диалога',
 			mode: 'html',
-			code: `<div class="stack">
-	<div class="chat-message chat-message_ai">
-		<span class="chat-message__avatar" aria-hidden="true">AI</span>
-		<div class="chat-message__bubble">Подобрал три варианта на май.</div>
+			code: `<div class="chat-panel">
+	<div class="chat-panel__body">
+		<div class="chat-thread">
+			<div class="chat-message chat-message_ai">
+				<span class="chat-message__avatar" aria-hidden="true">AI</span>
+				<div class="chat-message__bubble">Подобрал три варианта на май.</div>
+			</div>
+
+			<div class="chat-message chat-message_user">
+				<span class="chat-message__avatar" aria-hidden="true">Вы</span>
+				<div class="chat-message__bubble">Покажи самый дешёвый</div>
+			</div>
+
+			<div class="chat-message chat-message_ai">
+				<span class="chat-message__avatar" aria-hidden="true">AI</span>
+				<div class="chat-message__bubble">Вот он — 82 000 ₽, вылет 12 мая.</div>
+			</div>
+		</div>
 	</div>
 
-	<div class="chat-message chat-message_user">
-		<span class="chat-message__avatar" aria-hidden="true">Вы</span>
-		<div class="chat-message__bubble">Покажи самый дешёвый</div>
-	</div>
-
-	<div class="chat-message chat-message_ai">
-		<span class="chat-message__avatar" aria-hidden="true">AI</span>
-		<div class="chat-message__bubble">Вот он — 82 000 ₽, вылет 12 мая.</div>
+	<div class="chat-panel__footer chat-composer">
+		<textarea class="chat-composer__input" rows="1" placeholder="Напишите сообщение…"></textarea>
+		<button class="chat-composer__send" type="button">Отправить</button>
 	</div>
 </div>`
 		}

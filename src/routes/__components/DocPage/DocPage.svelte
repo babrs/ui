@@ -4,6 +4,7 @@
 	import Playground from '../Playground/Playground.svelte';
 	import PropTable from '../PropTable/PropTable.svelte';
 	import CodeBlock from '../CodeBlock/CodeBlock.svelte';
+	import CopyChip from '../CopyChip/CopyChip.svelte';
 
 	/**
 	 * @typedef {Object} Props
@@ -55,7 +56,7 @@
 		{/if}
 
 		<div class="doc__meta">
-			<code class="doc__chip">{entry.importPath}</code>
+			<CopyChip text={entry.importPath} />
 			{#if entry.file}
 				<code class="doc__chip doc__chip_muted">{entry.file}</code>
 			{/if}

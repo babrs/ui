@@ -16,6 +16,7 @@ export const sections = [
 	{ id: 'js', href: '/js', label: 'JS-модули' },
 	{ id: 'css', href: '/css', label: 'Стили' },
 	{ id: 'showcase', href: '/showcase', label: 'Витрина' },
+	{ id: 'theme-editor', href: '/theme-editor', label: 'Редактор темы' },
 	{ id: 'playground', href: '/playground', label: 'Песочница' }
 ];
 
@@ -49,7 +50,7 @@ export const componentGroups = [
 	{
 		id: 'forms',
 		title: 'Формы и ввод',
-		slugs: ['input', 'textarea', 'select', 'stepper']
+		slugs: ['input', 'textarea', 'select', 'switch', 'stepper']
 	},
 	{
 		id: 'display',

@@ -198,6 +198,35 @@ for (const dirName of fs.readdirSync(attDir).sort()) {
 	});
 }
 
+
+/**
+ * Точка подключения для CSS-файла: у слоёв и тем есть собственные подпути в package.json,
+ * поэтому в документации показываем реальный импорт, а не общий `babrs-ui/styles`.
+ *
+ * @param {string} file - путь от `src/lib/css`
+ */
+function cssImportPath(file) {
+	const [first, second] = file.split('/');
+	const top = first.endsWith('.css') ? first.replace('.css', '') : first === 'layers' ? second : null;
+	const map = {
+		index: "@import 'babrs-ui/styles';",
+		'reset.css': "@import 'babrs-ui/styles/layers/reset';",
+		'tokens.css': "@import 'babrs-ui/styles/layers/tokens';",
+		'base.css': "@import 'babrs-ui/styles/layers/base';",
+		'components.css': "@import 'babrs-ui/styles/layers/components';",
+		'utilities.css': "@import 'babrs-ui/styles/layers/utilities';"
+	};
+	if (file === 'index.css') return map.index;
+	if (file === 'layers/reset.css') return map['reset.css'];
+	if (file === 'layers/tokens.css') return map['tokens.css'];
+	if (file === 'layers/base.css') return map['base.css'];
+	if (file === 'layers/components.css') return map['components.css'];
+	if (file === 'layers/utilities.css') return map['utilities.css'];
+	if (file === 'themes/lightTheme/lightTheme.css') return "@import 'babrs-ui/styles/themes/lightTheme';";
+	if (file === 'themes/darkTheme/darkTheme.css') return "@import 'babrs-ui/styles/themes/darkTheme';";
+	return `/* ${file} — подключается вместе с 'babrs-ui/styles' */`;
+}
+
 /* ── CSS ─────────────────────────────────────────────────────────── */
 const cssDir = path.join(ROOT, 'src/lib/css');
 const cssFiles = [
@@ -227,6 +256,13 @@ const cssFiles = [
 		name: 'Тёмная тема',
 		description:
 			'Переопределение семантических токенов для [data-theme="dark"]. Ключи те же, меняются только значения.'
+	},
+	{
+		file: 'themes/lightTheme/lightTheme.css',
+		slug: 'light-theme',
+		name: 'Светлая тема',
+		description:
+			'Отдельный файл токенов цвета. Скопируйте его, поменяйте значения и подключите вместо штатного — структура токенов останется в ядре, поэтому своя палитра не ломает геометрию. Готовый файл собирается в редакторе темы.'
 	},
 	{
 		file: 'global/appLayout/appLayout.css',
@@ -275,6 +311,40 @@ const cssFiles = [
 			'Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.'
 	},
 	{
+		file: 'layers/reset.css',
+		slug: 'layer-reset',
+		name: 'Слой reset',
+		description:
+			'Послойная точка входа: только сброс браузерных стилей. Подключайте, когда нужна нормализация кита без компонентов.'
+	},
+	{
+		file: 'layers/tokens.css',
+		slug: 'layer-tokens',
+		name: 'Слой tokens',
+		description:
+			'Послойная точка входа: структурные токены и обе темы. Нужна своя палитра — подключите файл темы напрямую и не тяните этот.'
+	},
+	{
+		file: 'layers/base.css',
+		slug: 'layer-base',
+		name: 'Слой base',
+		description:
+			'Послойная точка входа: каркас html/body, контейнер и типографика без компонентов.'
+	},
+	{
+		file: 'layers/components.css',
+		slug: 'layer-components',
+		name: 'Слой components',
+		description:
+			'Послойная точка входа: только атомарные классы. Разметка своя, вид — из кита.'
+	},
+	{
+		file: 'layers/utilities.css',
+		slug: 'layer-utilities',
+		name: 'Слой utilities',
+		description: 'Послойная точка входа: сетки, стек, контейнер и отступы.'
+	},
+	{
 		file: 'utilities/utilities.css',
 		slug: 'utilities',
 		name: 'Утилиты раскладки',
@@ -290,7 +360,7 @@ for (const item of cssFiles) {
 		layer: 'css',
 		kind: 'styles',
 		description: item.description,
-		importPath: item.file === 'index.css' ? "@import 'babrs-ui/styles';" : `@import 'babrs-ui/styles'; /* ${item.file} */`,
+		importPath: cssImportPath(item.file),
 		file: path.relative(ROOT, full),
 		sourceImport: `$lib/css/${item.file}?raw`,
 		props: [],

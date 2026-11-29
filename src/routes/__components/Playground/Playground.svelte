@@ -1,5 +1,6 @@
 <script>
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
+	import appCss from '$lib/css/index.css?inline';
 
 	/**
 	 * Живая песочница: редактор + предпросмотр.
@@ -56,14 +57,18 @@
 		}
 	}
 
-	function renderFrame() {
+	/*
+	 * Стили кита вшиваются в iframe целиком (?inline на этапе сборки), а не
+	 * собираются из <link> страницы: при переходе между страницами эти теги
+	 * появляются позже песочницы, и iframe оставался без стилей до перезагрузки.
+	 */
+	const fontLinks = [...(typeof document !== 'undefined' ? document.querySelectorAll('link[href*="fonts.googleapis"]') : [])]
+		.map((link) => `<link rel="stylesheet" href="${link.getAttribute('href')}">`)
+		.join('');
+
+	async function renderFrame() {
+		await tick();
 		if (!frame) return;
-		const links = [...document.querySelectorAll('link[rel="stylesheet"]')]
-			.map((link) => `<link rel="stylesheet" href="${link.getAttribute('href')}">`)
-			.join('');
-		const inline = [...document.querySelectorAll('head style')]
-			.map((style) => `<style>${style.textContent}</style>`)
-			.join('');
 		const theme = document.documentElement.dataset.theme ?? 'light';
 		const doc = frame.contentDocument;
 		if (!doc) return;
@@ -71,7 +76,7 @@
 		doc.open();
 		doc.write(
 			`<!doctype html><html data-theme="${theme}"><head><meta charset="utf-8">` +
-				`<base target="_blank">${links}${inline}` +
+				`<base target="_blank">${fontLinks}<style>${appCss}</style>` +
 				`<style>body{margin:0;padding:16px;background:var(--color-bg);color:var(--color-text);font-family:var(--font-primary,system-ui,sans-serif)}</style>` +
 				`</head><body>${draft}</body></html>`
 		);
@@ -154,7 +159,7 @@
 		lastRun = draft;
 		try {
 			if (mode === 'svelte') await runSvelte();
-			else if (mode === 'html') renderFrame();
+			else if (mode === 'html') await renderFrame();
 			else await runJs();
 		} finally {
 			running = false;

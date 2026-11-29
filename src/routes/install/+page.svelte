@@ -56,6 +56,28 @@ theme.set('dark'); // 'light' | 'dark' | 'system'`;
 
 	const cdnCode = `<link rel="stylesheet" href="https://babrs.github.io/ui/styles/index.css" />`;
 
+	const categoriesCode = `// по категориям — каждая точка отдельно
+import { Modal, Chat, Icon } from 'babrs-ui/ui';
+import { outsideClick } from 'babrs-ui/attachments';
+import shuffle from 'babrs-ui/js/shuffle';
+
+// или всё сразу из одной точки
+import { Modal, outsideClick } from 'babrs-ui/svelte';`;
+
+	const layersCode = `<!-- вся библиотека сразу -->
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/index.css" />
+
+<!-- по слоям: порядок (reset → tokens → base → components → utilities) задан в каждом файле -->
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/layers/reset.css" />
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/layers/tokens.css" />
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/layers/base.css" />
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/layers/components.css" />
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/layers/utilities.css" />
+
+<!-- тема отдельно: стандартная или своя -->
+<link rel="stylesheet" href="https://babrs.github.io/ui/styles/themes/lightTheme/lightTheme.css" />
+<link rel="stylesheet" href="./my-theme.css" />`;
+
 	const entries = [
 		['Пакет', '<code>babrs-ui</code>, ставится прямо из репозитория: своего npm-реестра у кита нет.'],
 		['Стили', 'Один импорт <code>babrs-ui/styles</code> в корневом layout.'],
@@ -132,6 +154,25 @@ theme.set('dark'); // 'light' | 'dark' | 'system'`;
 		<p class="page__note">
 			Ваши стили пишутся <strong>без</strong> <code>@layer</code> — такой CSS всегда выше слоистого кита
 			и переопределяет его без <code>!important</code> и без роста специфичности.
+		</p>
+	</section>
+
+	<section class="page__section">
+		<h2 class="page__h2">Подключение по частям</h2>
+		<p class="page__note">
+			Не обязательно брать всё через одну точку. Компоненты, атачи и утилиты — <code>babrs-ui/ui</code>,
+			<code>babrs-ui/attachments</code>, <code>babrs-ui/js</code>; общая точка <code>babrs-ui/svelte</code> отдаёт сразу всё.
+		</p>
+		<CodeBlock code={categoriesCode} lang="js" filename="импорт по категориям" />
+
+		<p class="page__note">
+			Стили тоже делятся: каждый слой и каждая тема — отдельный файл. Свою тему подключайте вместо
+			стандартной: <code>tokens</code> содержит только структуру, цвета живут в файле темы.
+		</p>
+		<CodeBlock code={layersCode} lang="html" filename="подключение стилей" />
+		<p class="page__note">
+			Готовый файл темы собирается в <a href="{base}/theme-editor">редакторе темы</a>: меняете цвета, скачиваете файл
+			и подключаете его вместо <code>lightTheme.css</code>.
 		</p>
 	</section>
 
