@@ -19,27 +19,34 @@ import src_13 from '$lib/svelte/ui/ProductCard/ProductCard.svelte?raw';
 import src_14 from '$lib/svelte/ui/ProfileCard/ProfileCard.svelte?raw';
 import src_15 from '$lib/svelte/ui/Select/Select.svelte?raw';
 import src_16 from '$lib/svelte/ui/Stepper/Stepper.svelte?raw';
-import src_17 from '$lib/svelte/ui/TabSwitcher/TabSwitcher.svelte?raw';
-import src_18 from '$lib/svelte/ui/Tabs/Tabs.svelte?raw';
-import src_19 from '$lib/svelte/ui/Textarea/Textarea.svelte?raw';
-import src_20 from '$lib/svelte/ui/ThemeToggle/ThemeToggle.svelte?raw';
-import src_21 from '$lib/svelte/ui/Toast/Toast.svelte?raw';
-import src_22 from '$lib/svelte/ui/Tooltip/Tooltip.svelte?raw';
-import src_23 from '$lib/svelte/attachments/outsideClick/outsideClick.js?raw';
-import src_24 from '$lib/svelte/attachments/pullDirection/pullDirection.js?raw';
-import src_25 from '$lib/svelte/attachments/stickyDock/stickyDock.js?raw';
-import src_26 from '$lib/css/index.css?raw';
-import src_27 from '$lib/css/resets/normalizer/normalizer.css?raw';
-import src_28 from '$lib/css/tokens/coreTokens/coreTokens.css?raw';
-import src_29 from '$lib/css/themes/darkTheme/darkTheme.css?raw';
-import src_30 from '$lib/css/global/appLayout/appLayout.css?raw';
-import src_31 from '$lib/css/typography/typography.css?raw';
-import src_32 from '$lib/css/components/buttons.css?raw';
-import src_33 from '$lib/css/components/icons.css?raw';
-import src_34 from '$lib/css/components/badges.css?raw';
-import src_35 from '$lib/css/components/fields.css?raw';
-import src_36 from '$lib/css/components/chat.css?raw';
-import src_37 from '$lib/css/utilities/utilities.css?raw';
+import src_17 from '$lib/svelte/ui/Switch/Switch.svelte?raw';
+import src_18 from '$lib/svelte/ui/TabSwitcher/TabSwitcher.svelte?raw';
+import src_19 from '$lib/svelte/ui/Tabs/Tabs.svelte?raw';
+import src_20 from '$lib/svelte/ui/Textarea/Textarea.svelte?raw';
+import src_21 from '$lib/svelte/ui/ThemeToggle/ThemeToggle.svelte?raw';
+import src_22 from '$lib/svelte/ui/Toast/Toast.svelte?raw';
+import src_23 from '$lib/svelte/ui/Tooltip/Tooltip.svelte?raw';
+import src_24 from '$lib/svelte/attachments/outsideClick/outsideClick.js?raw';
+import src_25 from '$lib/svelte/attachments/pullDirection/pullDirection.js?raw';
+import src_26 from '$lib/svelte/attachments/stickyDock/stickyDock.js?raw';
+import src_27 from '$lib/css/index.css?raw';
+import src_28 from '$lib/css/resets/normalizer/normalizer.css?raw';
+import src_29 from '$lib/css/tokens/coreTokens/coreTokens.css?raw';
+import src_30 from '$lib/css/themes/darkTheme/darkTheme.css?raw';
+import src_31 from '$lib/css/themes/lightTheme/lightTheme.css?raw';
+import src_32 from '$lib/css/global/appLayout/appLayout.css?raw';
+import src_33 from '$lib/css/typography/typography.css?raw';
+import src_34 from '$lib/css/components/buttons.css?raw';
+import src_35 from '$lib/css/components/icons.css?raw';
+import src_36 from '$lib/css/components/badges.css?raw';
+import src_37 from '$lib/css/components/fields.css?raw';
+import src_38 from '$lib/css/components/chat.css?raw';
+import src_39 from '$lib/css/layers/reset.css?raw';
+import src_40 from '$lib/css/layers/tokens.css?raw';
+import src_41 from '$lib/css/layers/base.css?raw';
+import src_42 from '$lib/css/layers/components.css?raw';
+import src_43 from '$lib/css/layers/utilities.css?raw';
+import src_44 from '$lib/css/utilities/utilities.css?raw';
 
 export const registry = [
 	{
@@ -111,88 +118,116 @@ export const registry = [
 		source: src_16
 	},
 	{
-		...{"slug":"tab-switcher","name":"TabSwitcher","layer":"ui","kind":"component","description":"Переключатель разделов в виде пилюль-ссылок. По умолчанию липкий: прячется при прокрутке вниз.","importPath":"import { TabSwitcher } from 'babrs-ui';","file":"src/lib/svelte/ui/TabSwitcher/TabSwitcher.svelte","props":[{"name":"active","type":"string","required":true,"defaultValue":null,"description":"id активной вкладки","fields":null},{"name":"items","type":"Array<{ id: string, href: string, label: string }>","required":true,"defaultValue":"[]","description":"Вкладки переключателя","fields":null},{"name":"label","type":"string","required":true,"defaultValue":null,"description":"Название навигации для вспомогательных технологий","fields":null},{"name":"sticky","type":"boolean","required":false,"defaultValue":true,"description":"Липкое поведение при прокрутке (attachment stickyDock)","fields":null}],"notes":null,"exports":1},
+		...{"slug":"switch","name":"Switch","layer":"ui","kind":"component","description":"Переключатель вкл/выкл. Нативного <input type=\"switch\"> в HTML нет: компонент связывает чекбокс с role=\"switch\" и трек-атом .switch, поэтому состояние и доступность работают из коробки. Разметку без JS можно собрать и вручную: <label class=\"switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"switch__track\"></span>Текст</label>.","importPath":"import { Switch } from 'babrs-ui';","file":"src/lib/svelte/ui/Switch/Switch.svelte","props":[{"name":"ariaLabel","type":"string","required":false,"defaultValue":null,"description":"Доступное имя, когда видимой подписи нет. Игнорируется при переданном `label`.","fields":null},{"name":"checked","type":"boolean","required":false,"defaultValue":"false","description":"Состояние переключателя, двусторонняя связь через `bind:checked`.","fields":null},{"name":"description","type":"string","required":false,"defaultValue":null,"description":"Пояснение мелким шрифтом под подписью.","fields":null},{"name":"disabled","type":"boolean","required":false,"defaultValue":"false","description":"Блокирует переключатель и приглушает его через `.switch:has(input:disabled)`.","fields":null},{"name":"id","type":"string","required":false,"defaultValue":"uid","description":"Идентификатор контрола","fields":null},{"name":"label","type":"string","required":false,"defaultValue":null,"description":"Видимая подпись справа от трека. Клик по ней переключает состояние — она внутри <label>.","fields":null},{"name":"name","type":"string","required":false,"defaultValue":null,"description":"Имя поля: значение уйдёт в FormData, если переключатель включён.","fields":null},{"name":"onchange","type":"(checked: boolean) => void","required":false,"defaultValue":null,"description":"Вызывается после переключения с новым состоянием.","fields":null},{"name":"value","type":"string","required":false,"defaultValue":null,"description":"Значение поля для отправки формы.","fields":null}],"notes":["Атрибуты `<input>` (`required`, `autocomplete`, `onfocus`, `data-*` и остальные) пробрасываются на элемент как есть.","Вид полностью в CSS-атоме `.switch` и `.switch__track`, включая `:focus-visible` и `prefers-reduced-motion`-совместимые переходы — переопределяйте тему токенами, а не стилями компонента.","Если состояние не нужно связывать с родителем, компонент можно не подключать: атом `.switch` работает на чистой разметке."],"exports":1},
 		source: src_17
 	},
 	{
-		...{"slug":"tabs","name":"Tabs","layer":"ui","kind":"component","description":"","importPath":"import { Tabs } from 'babrs-ui';","file":"src/lib/svelte/ui/Tabs/Tabs.svelte","props":[{"name":"children","type":"unknown","required":true,"defaultValue":null,"description":"","fields":null},{"name":"panel","type":"unknown","required":true,"defaultValue":null,"description":"","fields":null},{"name":"active","type":"unknown","required":false,"defaultValue":"$bindable(items[0]?.id ?? '')","description":"","fields":null},{"name":"items","type":"unknown","required":false,"defaultValue":"[]","description":"","fields":null},{"name":"label","type":"string","required":false,"defaultValue":"'Вкладки'","description":"Подпись вкладки","fields":null},{"name":"variant","type":"unknown","required":false,"defaultValue":"'underline'","description":"","fields":null}],"notes":null,"exports":1},
+		...{"slug":"tab-switcher","name":"TabSwitcher","layer":"ui","kind":"component","description":"Переключатель разделов в виде пилюль-ссылок. По умолчанию липкий: прячется при прокрутке вниз.","importPath":"import { TabSwitcher } from 'babrs-ui';","file":"src/lib/svelte/ui/TabSwitcher/TabSwitcher.svelte","props":[{"name":"active","type":"string","required":true,"defaultValue":null,"description":"id активной вкладки","fields":null},{"name":"items","type":"Array<{ id: string, href: string, label: string }>","required":true,"defaultValue":"[]","description":"Вкладки переключателя","fields":null},{"name":"label","type":"string","required":true,"defaultValue":null,"description":"Название навигации для вспомогательных технологий","fields":null},{"name":"sticky","type":"boolean","required":false,"defaultValue":true,"description":"Липкое поведение при прокрутке (attachment stickyDock)","fields":null}],"notes":null,"exports":1},
 		source: src_18
 	},
 	{
-		...{"slug":"textarea","name":"Textarea","layer":"ui","kind":"component","description":"Многострочное поле: обёртка над `<textarea class=\"textarea\">` для двусторонней связи и подсказки. Лейбл не рисует — поле оборачивается в `<label class=\"field\">`.","importPath":"import { Textarea } from 'babrs-ui';","file":"src/lib/svelte/ui/Textarea/Textarea.svelte","props":[{"name":"class: className","type":"unknown","required":false,"defaultValue":"''","description":"","fields":null},{"name":"error","type":"string","required":false,"defaultValue":null,"description":"Текст ошибки: включает `.textarea_error` и `.hint_error`.","fields":null},{"name":"hint","type":"string","required":false,"defaultValue":null,"description":"Подсказка под полем: класс `.hint`.","fields":null},{"name":"rows","type":"number","required":false,"defaultValue":"3","description":"Число строк по умолчанию.","fields":null},{"name":"success","type":"string","required":false,"defaultValue":null,"description":"Текст успешной проверки: включает `.textarea_success` и `.hint_success`.","fields":null},{"name":"value","type":"string","required":false,"defaultValue":"''","description":"Значение поля, двусторонняя связь через `bind:value`.","fields":null}],"notes":["Атрибуты `<textarea>` (`name`, `placeholder`, `maxlength`, `required`) пробрасываются на элемент.","Высота задаётся классом `.textarea` и `rows`; тянуть за угол можно — `resize: vertical` уже включён."],"exports":1},
+		...{"slug":"tabs","name":"Tabs","layer":"ui","kind":"component","description":"","importPath":"import { Tabs } from 'babrs-ui';","file":"src/lib/svelte/ui/Tabs/Tabs.svelte","props":[{"name":"children","type":"unknown","required":true,"defaultValue":null,"description":"","fields":null},{"name":"panel","type":"unknown","required":true,"defaultValue":null,"description":"","fields":null},{"name":"active","type":"unknown","required":false,"defaultValue":"$bindable(items[0]?.id ?? '')","description":"","fields":null},{"name":"items","type":"unknown","required":false,"defaultValue":"[]","description":"","fields":null},{"name":"label","type":"string","required":false,"defaultValue":"'Вкладки'","description":"Подпись вкладки","fields":null},{"name":"variant","type":"unknown","required":false,"defaultValue":"'underline'","description":"","fields":null}],"notes":null,"exports":1},
 		source: src_19
 	},
 	{
-		...{"slug":"theme-toggle","name":"ThemeToggle","layer":"ui","kind":"component","description":"","importPath":"import { ThemeToggle } from 'babrs-ui';","file":"src/lib/svelte/ui/ThemeToggle/ThemeToggle.svelte","props":[{"name":"label","type":"string","required":false,"defaultValue":"'Переключить тему'","description":"Доступное имя переключателя","fields":null}],"notes":null,"exports":1},
+		...{"slug":"textarea","name":"Textarea","layer":"ui","kind":"component","description":"Многострочное поле: обёртка над `<textarea class=\"textarea\">` для двусторонней связи и подсказки. Лейбл не рисует — поле оборачивается в `<label class=\"field\">`.","importPath":"import { Textarea } from 'babrs-ui';","file":"src/lib/svelte/ui/Textarea/Textarea.svelte","props":[{"name":"class: className","type":"unknown","required":false,"defaultValue":"''","description":"","fields":null},{"name":"error","type":"string","required":false,"defaultValue":null,"description":"Текст ошибки: включает `.textarea_error` и `.hint_error`.","fields":null},{"name":"hint","type":"string","required":false,"defaultValue":null,"description":"Подсказка под полем: класс `.hint`.","fields":null},{"name":"rows","type":"number","required":false,"defaultValue":"3","description":"Число строк по умолчанию.","fields":null},{"name":"success","type":"string","required":false,"defaultValue":null,"description":"Текст успешной проверки: включает `.textarea_success` и `.hint_success`.","fields":null},{"name":"value","type":"string","required":false,"defaultValue":"''","description":"Значение поля, двусторонняя связь через `bind:value`.","fields":null}],"notes":["Атрибуты `<textarea>` (`name`, `placeholder`, `maxlength`, `required`) пробрасываются на элемент.","Высота задаётся классом `.textarea` и `rows`; тянуть за угол можно — `resize: vertical` уже включён."],"exports":1},
 		source: src_20
 	},
 	{
-		...{"slug":"toast","name":"Toast","layer":"ui","kind":"component","description":"","importPath":"import { Toast } from 'babrs-ui';","file":"src/lib/svelte/ui/Toast/Toast.svelte","props":[{"name":"position","type":"unknown","required":false,"defaultValue":"'top-right'","description":"","fields":null}],"notes":null,"exports":1},
+		...{"slug":"theme-toggle","name":"ThemeToggle","layer":"ui","kind":"component","description":"","importPath":"import { ThemeToggle } from 'babrs-ui';","file":"src/lib/svelte/ui/ThemeToggle/ThemeToggle.svelte","props":[{"name":"label","type":"string","required":false,"defaultValue":"'Переключить тему'","description":"Доступное имя переключателя","fields":null}],"notes":null,"exports":1},
 		source: src_21
 	},
 	{
-		...{"slug":"tooltip","name":"Tooltip","layer":"ui","kind":"component","description":"","importPath":"import { Tooltip } from 'babrs-ui';","file":"src/lib/svelte/ui/Tooltip/Tooltip.svelte","props":[{"name":"children","type":"Snippet","required":true,"defaultValue":null,"description":"Элемент, к которому привязана подсказка","fields":null},{"name":"text","type":"string","required":true,"defaultValue":null,"description":"Текст подсказки","fields":null},{"name":"placement","type":"'top' | 'bottom'","required":false,"defaultValue":"'top'","description":"Положение относительно элемента","fields":null}],"notes":null,"exports":1},
+		...{"slug":"toast","name":"Toast","layer":"ui","kind":"component","description":"","importPath":"import { Toast } from 'babrs-ui';","file":"src/lib/svelte/ui/Toast/Toast.svelte","props":[{"name":"position","type":"unknown","required":false,"defaultValue":"'top-right'","description":"","fields":null}],"notes":null,"exports":1},
 		source: src_22
 	},
 	{
-		...{"slug":"outside-click","name":"outsideClick","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: вызывает обработчик, когда пользователь нажимает вне узла. Один объект настроек, чистый слушатель на документе и автоматическая отписка.","importPath":"import { outsideClick } from 'babrs-ui';","file":"src/lib/svelte/attachments/outsideClick/outsideClick.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Настройки: обработчик, исключения и тип события","fields":[{"name":"onoutside","type":"(node: HTMLElement, event: Event) => void","optional":true,"description":"Срабатывает при нажатии вне узла. Получает сам узел и исходное событие."},{"name":"ignore","type":"string","optional":true,"description":"CSS-селектор исключений: нажатие по этим элементам считается внутренним. Удобно для кнопки-триггера, которая лежит вне панели."},{"name":"capture","type":"boolean","optional":true,"default":"true","description":"Слушать в фазе перехвата — обработчик срабатывает раньше кликов внутри документа."},{"name":"event","type":"'click' | 'pointerdown' | 'mousedown'","optional":true,"default":"click","description":"Тип события, по которому ловится нажатие. pointerdown закрывает панель раньше, чем успевает сработать фокус внутри."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => () => void","description":"Функция-attachment для {@attach outsideClick(...)}, возвращает отписку"}},
+		...{"slug":"tooltip","name":"Tooltip","layer":"ui","kind":"component","description":"","importPath":"import { Tooltip } from 'babrs-ui';","file":"src/lib/svelte/ui/Tooltip/Tooltip.svelte","props":[{"name":"children","type":"Snippet","required":true,"defaultValue":null,"description":"Элемент, к которому привязана подсказка","fields":null},{"name":"text","type":"string","required":true,"defaultValue":null,"description":"Текст подсказки","fields":null},{"name":"placement","type":"'top' | 'bottom'","required":false,"defaultValue":"'top'","description":"Положение относительно элемента","fields":null}],"notes":null,"exports":1},
 		source: src_23
 	},
 	{
-		...{"slug":"pull-direction","name":"pullDirection","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: распознаёт свайп (left, right, up, down) по узлу через pointer, touch или mouse события. Принимает один объект настроек.","importPath":"import { pullDirection } from 'babrs-ui';","file":"src/lib/svelte/attachments/pullDirection/pullDirection.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Настройки распознавания жеста","fields":[{"name":"onswipe","type":"(detail: { direction, dx, dy, axis, input, originalEvent }) => void","optional":true,"description":"Вызывается при смене направления жеста. detail.direction — 'left' | 'right' | 'up' | 'down', detail.axis — 'x' | 'y', detail.input — 'touch' | 'pointer' | 'mouse'."},{"name":"threshold","type":"number","optional":true,"default":"12","description":"Минимальное смещение в пикселях, после которого жест считается свайпом."},{"name":"continuous","type":"boolean","optional":true,"default":"false","description":"Вызывать обработчик на каждое движение, а не только при смене направления."},{"name":"preventScroll","type":"boolean","optional":true,"default":"true","description":"Гасить прокрутку страницы во время жеста."},{"name":"touchAction","type":"string | false","optional":true,"default":"none","description":"Значение CSS-свойства touch-action на узле. false — не трогать стиль."},{"name":"ignore","type":"string","optional":true,"default":"button, a, input, textarea, select, option, label, [contenteditable=\"true\"], [data-pull-ignore]","description":"Селектор элементов, с которых жест не начинается."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => () => void","description":"Функция-attachment для {@attach pullDirection(...)}, возвращает отписку"}},
+		...{"slug":"outside-click","name":"outsideClick","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: вызывает обработчик, когда пользователь нажимает вне узла. Один объект настроек, чистый слушатель на документе и автоматическая отписка.","importPath":"import { outsideClick } from 'babrs-ui';","file":"src/lib/svelte/attachments/outsideClick/outsideClick.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Настройки: обработчик, исключения и тип события","fields":[{"name":"onoutside","type":"(node: HTMLElement, event: Event) => void","optional":true,"description":"Срабатывает при нажатии вне узла. Получает сам узел и исходное событие."},{"name":"ignore","type":"string","optional":true,"description":"CSS-селектор исключений: нажатие по этим элементам считается внутренним. Удобно для кнопки-триггера, которая лежит вне панели."},{"name":"capture","type":"boolean","optional":true,"default":"true","description":"Слушать в фазе перехвата — обработчик срабатывает раньше кликов внутри документа."},{"name":"event","type":"'click' | 'pointerdown' | 'mousedown'","optional":true,"default":"click","description":"Тип события, по которому ловится нажатие. pointerdown закрывает панель раньше, чем успевает сработать фокус внутри."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => () => void","description":"Функция-attachment для {@attach outsideClick(...)}, возвращает отписку"}},
 		source: src_24
 	},
 	{
-		...{"slug":"sticky-dock","name":"stickyDock","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: липкая панель прячется при прокрутке вниз и появляется при прокрутке вверх. Принимает один объект настроек.","importPath":"import { stickyDock } from 'babrs-ui';","file":"src/lib/svelte/attachments/stickyDock/stickyDock.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Сторона прилипания и отступ от края","fields":[{"name":"side","type":"'top' | 'bottom'","optional":true,"default":"top","description":"К какому краю прилипает панель. bottom удобен для мобильных таб-баров."},{"name":"offset","type":"number | string","optional":true,"default":"0","description":"Отступ от края: число в пикселях или любое CSS-значение строкой, например '4rem'."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => (() => void) | undefined","description":"Функция-attachment для {@attach stickyDock(...)}, возвращает отписку"}},
+		...{"slug":"pull-direction","name":"pullDirection","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: распознаёт свайп (left, right, up, down) по узлу через pointer, touch или mouse события. Принимает один объект настроек.","importPath":"import { pullDirection } from 'babrs-ui';","file":"src/lib/svelte/attachments/pullDirection/pullDirection.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Настройки распознавания жеста","fields":[{"name":"onswipe","type":"(detail: { direction, dx, dy, axis, input, originalEvent }) => void","optional":true,"description":"Вызывается при смене направления жеста. detail.direction — 'left' | 'right' | 'up' | 'down', detail.axis — 'x' | 'y', detail.input — 'touch' | 'pointer' | 'mouse'."},{"name":"threshold","type":"number","optional":true,"default":"12","description":"Минимальное смещение в пикселях, после которого жест считается свайпом."},{"name":"continuous","type":"boolean","optional":true,"default":"false","description":"Вызывать обработчик на каждое движение, а не только при смене направления."},{"name":"preventScroll","type":"boolean","optional":true,"default":"true","description":"Гасить прокрутку страницы во время жеста."},{"name":"touchAction","type":"string | false","optional":true,"default":"none","description":"Значение CSS-свойства touch-action на узле. false — не трогать стиль."},{"name":"ignore","type":"string","optional":true,"default":"button, a, input, textarea, select, option, label, [contenteditable=\"true\"], [data-pull-ignore]","description":"Селектор элементов, с которых жест не начинается."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => () => void","description":"Функция-attachment для {@attach pullDirection(...)}, возвращает отписку"}},
 		source: src_25
 	},
 	{
-		...{"slug":"layers","name":"Слои стилей","layer":"css","kind":"styles","description":"Точка входа: собирает @layer в фиксированном порядке reset → tokens → base → components → utilities. Подключается один раз в корневом layout.","importPath":"@import 'babrs-ui/styles';","file":"src/lib/css/index.css","props":[],"cssKey":"layers"},
+		...{"slug":"sticky-dock","name":"stickyDock","layer":"attachments","kind":"attachment","description":"Attachment для Svelte: липкая панель прячется при прокрутке вниз и появляется при прокрутке вверх. Принимает один объект настроек.","importPath":"import { stickyDock } from 'babrs-ui';","file":"src/lib/svelte/attachments/stickyDock/stickyDock.js","props":[{"name":"options","type":"object","required":false,"defaultValue":"{}","description":"Сторона прилипания и отступ от края","fields":[{"name":"side","type":"'top' | 'bottom'","optional":true,"default":"top","description":"К какому краю прилипает панель. bottom удобен для мобильных таб-баров."},{"name":"offset","type":"number | string","optional":true,"default":"0","description":"Отступ от края: число в пикселях или любое CSS-значение строкой, например '4rem'."}]}],"notes":null,"returns":{"type":"(node: HTMLElement) => (() => void) | undefined","description":"Функция-attachment для {@attach stickyDock(...)}, возвращает отписку"}},
 		source: src_26
 	},
 	{
-		...{"slug":"normalizer","name":"Normalizer","layer":"css","kind":"styles","description":"Системный сброс стилей браузера: типографика, списки, медиа и элементы форм.","importPath":"@import 'babrs-ui/styles'; /* resets/normalizer/normalizer.css */","file":"src/lib/css/resets/normalizer/normalizer.css","props":[],"cssKey":"normalizer"},
+		...{"slug":"layers","name":"Слои стилей","layer":"css","kind":"styles","description":"Точка входа: собирает @layer в фиксированном порядке reset → tokens → base → components → utilities. Подключается один раз в корневом layout.","importPath":"@import 'babrs-ui/styles';","file":"src/lib/css/index.css","props":[],"cssKey":"layers"},
 		source: src_27
 	},
 	{
-		...{"slug":"tokens","name":"Core-токены","layer":"css","kind":"styles","description":"Палитра, отступы, радиусы, тени, тайминги и размеры шрифтов. Единственный источник числовых значений — в компонентах не должно быть магических констант.","importPath":"@import 'babrs-ui/styles'; /* tokens/coreTokens/coreTokens.css */","file":"src/lib/css/tokens/coreTokens/coreTokens.css","props":[],"cssKey":"tokens"},
+		...{"slug":"normalizer","name":"Normalizer","layer":"css","kind":"styles","description":"Системный сброс стилей браузера: типографика, списки, медиа и элементы форм.","importPath":"/* resets/normalizer/normalizer.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/resets/normalizer/normalizer.css","props":[],"cssKey":"normalizer"},
 		source: src_28
 	},
 	{
-		...{"slug":"dark-theme","name":"Тёмная тема","layer":"css","kind":"styles","description":"Переопределение семантических токенов для [data-theme=\"dark\"]. Ключи те же, меняются только значения.","importPath":"@import 'babrs-ui/styles'; /* themes/darkTheme/darkTheme.css */","file":"src/lib/css/themes/darkTheme/darkTheme.css","props":[],"cssKey":"dark-theme"},
+		...{"slug":"tokens","name":"Core-токены","layer":"css","kind":"styles","description":"Палитра, отступы, радиусы, тени, тайминги и размеры шрифтов. Единственный источник числовых значений — в компонентах не должно быть магических констант.","importPath":"/* tokens/coreTokens/coreTokens.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/tokens/coreTokens/coreTokens.css","props":[],"cssKey":"tokens"},
 		source: src_29
 	},
 	{
-		...{"slug":"app-layout","name":"Каркас приложения","layer":"css","kind":"styles","description":"Базовые правила html, body и корневой обёртки приложения с учётом высоты вьюпорта.","importPath":"@import 'babrs-ui/styles'; /* global/appLayout/appLayout.css */","file":"src/lib/css/global/appLayout/appLayout.css","props":[],"cssKey":"app-layout"},
+		...{"slug":"dark-theme","name":"Тёмная тема","layer":"css","kind":"styles","description":"Переопределение семантических токенов для [data-theme=\"dark\"]. Ключи те же, меняются только значения.","importPath":"@import 'babrs-ui/styles/themes/darkTheme';","file":"src/lib/css/themes/darkTheme/darkTheme.css","props":[],"cssKey":"dark-theme"},
 		source: src_30
 	},
 	{
-		...{"slug":"typography","name":"Типографика","layer":"css","kind":"styles","description":"Заголовки, абзацы, ссылки и списки — через токены, без классов-обёрток.","importPath":"@import 'babrs-ui/styles'; /* typography/typography.css */","file":"src/lib/css/typography/typography.css","props":[],"cssKey":"typography"},
+		...{"slug":"light-theme","name":"Светлая тема","layer":"css","kind":"styles","description":"Отдельный файл токенов цвета. Скопируйте его, поменяйте значения и подключите вместо штатного — структура токенов останется в ядре, поэтому своя палитра не ломает геометрию. Готовый файл собирается в редакторе темы.","importPath":"@import 'babrs-ui/styles/themes/lightTheme';","file":"src/lib/css/themes/lightTheme/lightTheme.css","props":[],"cssKey":"light-theme"},
 		source: src_31
 	},
 	{
-		...{"slug":"buttons","name":"Кнопки (атом)","layer":"css","kind":"styles","description":"Глобальный атом .button и модификаторы варианта, размера и состояния. Работает на обычном <button> без Svelte.","importPath":"@import 'babrs-ui/styles'; /* components/buttons.css */","file":"src/lib/css/components/buttons.css","props":[],"cssKey":"buttons"},
+		...{"slug":"app-layout","name":"Каркас приложения","layer":"css","kind":"styles","description":"Базовые правила html, body и корневой обёртки приложения с учётом высоты вьюпорта.","importPath":"/* global/appLayout/appLayout.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/global/appLayout/appLayout.css","props":[],"cssKey":"app-layout"},
 		source: src_32
 	},
 	{
-		...{"slug":"icons","name":"Иконки (атом)","layer":"css","kind":"styles","description":"Атом .icon для <svg>: 24px по умолчанию, цвет от currentColor, модификаторы .icon_sm, .icon_lg, .icon_muted, .icon_primary. Компонент Icon рисует такой же svg и нужен только ради набора готовых путей.","importPath":"@import 'babrs-ui/styles'; /* components/icons.css */","file":"src/lib/css/components/icons.css","props":[],"cssKey":"icons"},
+		...{"slug":"typography","name":"Типографика","layer":"css","kind":"styles","description":"Заголовки, абзацы, ссылки и списки — через токены, без классов-обёрток.","importPath":"/* typography/typography.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/typography/typography.css","props":[],"cssKey":"typography"},
 		source: src_33
 	},
 	{
-		...{"slug":"badges","name":"Бейджи (атом)","layer":"css","kind":"styles","description":"Атом .badge с тонами и размерами — общий стиль для любых меток статуса.","importPath":"@import 'babrs-ui/styles'; /* components/badges.css */","file":"src/lib/css/components/badges.css","props":[],"cssKey":"badges"},
+		...{"slug":"buttons","name":"Кнопки (атом)","layer":"css","kind":"styles","description":"Глобальный атом .button и модификаторы варианта, размера и состояния. Работает на обычном <button> без Svelte.","importPath":"/* components/buttons.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/components/buttons.css","props":[],"cssKey":"buttons"},
 		source: src_34
 	},
 	{
-		...{"slug":"fields","name":"Поля формы","layer":"css","kind":"styles","description":"Атомы полей: .input, .textarea, .select, .hint с состояниями _error и _success, а также .check и .switch на нативных input. Лейбл ставится на уровне родителя.","importPath":"@import 'babrs-ui/styles'; /* components/fields.css */","file":"src/lib/css/components/fields.css","props":[],"cssKey":"fields"},
+		...{"slug":"icons","name":"Иконки (атом)","layer":"css","kind":"styles","description":"Атом .icon для <svg>: 24px по умолчанию, цвет от currentColor, модификаторы .icon_sm, .icon_lg, .icon_muted, .icon_primary. Компонент Icon рисует такой же svg и нужен только ради набора готовых путей.","importPath":"/* components/icons.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/components/icons.css","props":[],"cssKey":"icons"},
 		source: src_35
 	},
 	{
-		...{"slug":"chat","name":"Сообщения чата (атом)","layer":"css","kind":"styles","description":"Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.","importPath":"@import 'babrs-ui/styles'; /* components/chat.css */","file":"src/lib/css/components/chat.css","props":[],"cssKey":"chat"},
+		...{"slug":"badges","name":"Бейджи (атом)","layer":"css","kind":"styles","description":"Атом .badge с тонами и размерами — общий стиль для любых меток статуса.","importPath":"/* components/badges.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/components/badges.css","props":[],"cssKey":"badges"},
 		source: src_36
 	},
 	{
-		...{"slug":"utilities","name":"Утилиты раскладки","layer":"css","kind":"styles","description":"Контейнер, сетки, стек, отступы и служебные классы-помощники.","importPath":"@import 'babrs-ui/styles'; /* utilities/utilities.css */","file":"src/lib/css/utilities/utilities.css","props":[],"cssKey":"utilities"},
+		...{"slug":"fields","name":"Поля формы","layer":"css","kind":"styles","description":"Атомы полей: .input, .textarea, .select, .hint с состояниями _error и _success, а также .check и .switch на нативных input. Лейбл ставится на уровне родителя.","importPath":"/* components/fields.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/components/fields.css","props":[],"cssKey":"fields"},
 		source: src_37
+	},
+	{
+		...{"slug":"chat","name":"Сообщения чата (атом)","layer":"css","kind":"styles","description":"Атом .chat-message с аватаром и пузырём для левой и правой стороны. Позволяет собрать ленту сообщений обычной разметкой внутри <Chat>.","importPath":"/* components/chat.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/components/chat.css","props":[],"cssKey":"chat"},
+		source: src_38
+	},
+	{
+		...{"slug":"layer-reset","name":"Слой reset","layer":"css","kind":"styles","description":"Послойная точка входа: только сброс браузерных стилей. Подключайте, когда нужна нормализация кита без компонентов.","importPath":"@import 'babrs-ui/styles/layers/reset';","file":"src/lib/css/layers/reset.css","props":[],"cssKey":"layer-reset"},
+		source: src_39
+	},
+	{
+		...{"slug":"layer-tokens","name":"Слой tokens","layer":"css","kind":"styles","description":"Послойная точка входа: структурные токены и обе темы. Нужна своя палитра — подключите файл темы напрямую и не тяните этот.","importPath":"@import 'babrs-ui/styles/layers/tokens';","file":"src/lib/css/layers/tokens.css","props":[],"cssKey":"layer-tokens"},
+		source: src_40
+	},
+	{
+		...{"slug":"layer-base","name":"Слой base","layer":"css","kind":"styles","description":"Послойная точка входа: каркас html/body, контейнер и типографика без компонентов.","importPath":"@import 'babrs-ui/styles/layers/base';","file":"src/lib/css/layers/base.css","props":[],"cssKey":"layer-base"},
+		source: src_41
+	},
+	{
+		...{"slug":"layer-components","name":"Слой components","layer":"css","kind":"styles","description":"Послойная точка входа: только атомарные классы. Разметка своя, вид — из кита.","importPath":"@import 'babrs-ui/styles/layers/components';","file":"src/lib/css/layers/components.css","props":[],"cssKey":"layer-components"},
+		source: src_42
+	},
+	{
+		...{"slug":"layer-utilities","name":"Слой utilities","layer":"css","kind":"styles","description":"Послойная точка входа: сетки, стек, контейнер и отступы.","importPath":"@import 'babrs-ui/styles/layers/utilities';","file":"src/lib/css/layers/utilities.css","props":[],"cssKey":"layer-utilities"},
+		source: src_43
+	},
+	{
+		...{"slug":"utilities","name":"Утилиты раскладки","layer":"css","kind":"styles","description":"Контейнер, сетки, стек, отступы и служебные классы-помощники.","importPath":"/* utilities/utilities.css — подключается вместе с 'babrs-ui/styles' */","file":"src/lib/css/utilities/utilities.css","props":[],"cssKey":"utilities"},
+		source: src_44
 	},
 ];
 

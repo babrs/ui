@@ -1,0 +1,21 @@
+{
+  "name": "Switch",
+  "type": "component",
+  "framework": "svelte",
+  "description": "Переключатель вкл/выкл. Нативного <input type=\"switch\"> в HTML нет: компонент связывает чекбокс с role=\"switch\" и трек-атом .switch, поэтому состояние и доступность работают из коробки. Разметку без JS можно собрать и вручную: <label class=\"switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"switch__track\"></span>Текст</label>.",
+  "props": [
+    { "name": "checked", "type": "boolean", "required": false, "defaultValue": "false", "description": "Состояние переключателя, двусторонняя связь через `bind:checked`." },
+    { "name": "label", "type": "string", "required": false, "description": "Видимая подпись справа от трека. Клик по ней переключает состояние — она внутри <label>." },
+    { "name": "description", "type": "string", "required": false, "description": "Пояснение мелким шрифтом под подписью." },
+    { "name": "disabled", "type": "boolean", "required": false, "defaultValue": "false", "description": "Блокирует переключатель и приглушает его через `.switch:has(input:disabled)`." },
+    { "name": "name", "type": "string", "required": false, "description": "Имя поля: значение уйдёт в FormData, если переключатель включён." },
+    { "name": "value", "type": "string", "required": false, "description": "Значение поля для отправки формы." },
+    { "name": "ariaLabel", "type": "string", "required": false, "description": "Доступное имя, когда видимой подписи нет. Игнорируется при переданном `label`." },
+    { "name": "onchange", "type": "(checked: boolean) => void", "required": false, "description": "Вызывается после переключения с новым состоянием." }
+  ],
+  "notes": [
+    "Атрибуты `<input>` (`required`, `autocomplete`, `onfocus`, `data-*` и остальные) пробрасываются на элемент как есть.",
+    "Вид полностью в CSS-атоме `.switch` и `.switch__track`, включая `:focus-visible` и `prefers-reduced-motion`-совместимые переходы — переопределяйте тему токенами, а не стилями компонента.",
+    "Если состояние не нужно связывать с родителем, компонент можно не подключать: атом `.switch` работает на чистой разметке."
+  ]
+}

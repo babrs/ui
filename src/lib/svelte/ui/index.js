@@ -19,6 +19,7 @@ export { default as ProductCard } from './ProductCard/index.js';
 export { default as ProfileCard } from './ProfileCard/index.js';
 export { default as Select } from './Select/index.js';
 export { default as Stepper } from './Stepper/index.js';
+export { default as Switch } from './Switch/index.js';
 export { default as Tabs } from './Tabs/index.js';
 export { default as TabSwitcher } from './TabSwitcher/index.js';
 export { default as Textarea } from './Textarea/index.js';
