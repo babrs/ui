@@ -1,0 +1,21 @@
+{
+  "name": "Toast",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Стек всплывающих уведомлений: монтируется один раз в layout, вызывается из любого места через публичный объект toast (toast.success / toast.error / ...).",
+  "props": [
+    {
+      "name": "position",
+      "type": "'top-right' | 'top-center' | 'bottom-right' | 'bottom-center'",
+      "required": false,
+      "defaultValue": "'top-right'",
+      "description": "Позиция стека на экране"
+    }
+  ],
+  "notes": [
+    "Публичное API экспортируется из пакета: import { toast } from 'babrs-ui'; — toast.show({ type, title, message, duration }), toast.success/error/warning/info(title, message, { duration }), toast.dismiss(id), toast.clear().",
+    "К каждому компоненту Toast создаётся своя стора (createToastStore) — экземпляры уведомлений независимы друг от друга.",
+    "По умолчанию уведомление живёт 4000 мс, на экране одновременно максимум 4 — лишние срезаются.",
+    "Контент читается как aria-live='polite', у ошибок role='alert'."
+  ]
+}

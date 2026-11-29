@@ -1,0 +1,100 @@
+{
+  "name": "Chat",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Чат-виджет: шапка с аватаром собеседника и статусом, лента сообщений (снаппет ChatBubble), индикатор набора, быстрые подсказки и панель ввода с кнопкой отправки.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Ассистент'",
+      "description": "Имя собеседника в шапке"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "defaultValue": null,
+      "description": "Статус собеседника, например «Онлайн»"
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "required": false,
+      "defaultValue": null,
+      "description": "Адрес аватара; без него показывается иконка"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": 320,
+      "description": "Высота области сообщений в пикселях"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Напишите сообщение…'",
+      "description": "Подсказка в поле ввода"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "isBindable": true,
+      "defaultValue": "''",
+      "description": "Текст поля ввода (двусторонняя связь)"
+    },
+    {
+      "name": "typing",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": false,
+      "description": "Показывать индикатор набора"
+    },
+    {
+      "name": "quickActions",
+      "type": "Array<string>",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Быстрые подсказки под полем ввода"
+    },
+    {
+      "name": "onsend",
+      "type": "(text: string) => void",
+      "required": false,
+      "isEvent": true,
+      "defaultValue": null,
+      "description": "Отправка сообщения"
+    },
+    {
+      "name": "onquick",
+      "type": "(text: string) => void",
+      "required": false,
+      "isEvent": true,
+      "defaultValue": null,
+      "description": "Нажатие на быструю подсказку"
+    },
+    {
+      "name": "children",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Сообщения (ChatBubble)"
+    },
+    {
+      "name": "footer",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Своя панель ввода вместо стандартной"
+    }
+  ],
+  "notes": [
+    "Лента автоматически прокручивается к последнему сообщению.",
+    "После отправки через onsend поле чистится, если value двусторонняя связь.",
+    "Быстрые подсказки выводят как чипы над полем ввода; клик вызывает onquick с текстом чипа."
+  ]
+}

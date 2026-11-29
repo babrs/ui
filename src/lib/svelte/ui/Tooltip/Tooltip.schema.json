@@ -1,0 +1,26 @@
+{
+  "name": "Tooltip",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Появляющаяся при наведении подсказка: пузырь с текстом позиционируется над или под элементом-обёртке.",
+  "props": [
+    { "name": "text", "type": "string", "required": true, "defaultValue": null, "description": "Текст подсказки" },
+    {
+      "name": "placement",
+      "type": "'top' | 'bottom'",
+      "required": false,
+      "defaultValue": "'top'",
+      "description": "Положение относительно элемента"
+    },
+    {
+      "name": "children",
+      "type": "Snippet",
+      "required": true,
+      "defaultValue": null,
+      "description": "Элемент, к которому привязана подсказка"
+    }
+  ],
+  "notes": [
+    "Показывается на focus — элемент-обёртка остаётся фокусируемым."
+  ]
+}

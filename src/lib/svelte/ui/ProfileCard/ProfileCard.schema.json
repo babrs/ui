@@ -1,0 +1,29 @@
+{
+  "name": "ProfileCard",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Карточка профиля: аватар, имя, роль, строка статистики (значения с подписями) и действие.",
+  "props": [
+    { "name": "name", "type": "string", "required": true, "defaultValue": null, "description": "Имя" },
+    { "name": "role", "type": "string", "required": false, "defaultValue": null, "description": "Роль или профессия" },
+    { "name": "avatar", "type": "string", "required": false, "defaultValue": null, "description": "Адрес аватара" },
+    {
+      "name": "stats",
+      "type": "Array<Stat>",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Показатели",
+      "fields": [
+        { "name": "value", "type": "string", "description": "Значение" },
+        { "name": "label", "type": "string", "description": "Подпись" }
+      ]
+    },
+    {
+      "name": "action",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Кнопка действия"
+    }
+  ]
+}

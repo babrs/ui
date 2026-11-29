@@ -1,0 +1,46 @@
+{
+  "name": "Accordion",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Аккордеон на нативных <details>/<summary>: раскрытие по клику, режим одиночной и множественной открытости, собственный снаппет для тела пункта.",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<AccordionItem>",
+      "required": true,
+      "defaultValue": "[]",
+      "description": "Пункты аккордеона",
+      "fields": [
+        { "name": "id", "type": "string", "description": "Идентификатор пункта" },
+        { "name": "title", "type": "string", "description": "Вопрос или заголовок" },
+        { "name": "body", "type": "string", "description": "Текст ответа" }
+      ]
+    },
+    {
+      "name": "allowMultiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": false,
+      "description": "Разрешить несколько открытых пунктов"
+    },
+    {
+      "name": "open",
+      "type": "string | null",
+      "required": false,
+      "isBindable": true,
+      "defaultValue": "null",
+      "description": "id открытого пункта (двусторонняя связь)"
+    },
+    {
+      "name": "item",
+      "type": "Snippet<[AccordionItem]>",
+      "required": false,
+      "defaultValue": null,
+      "description": "Разметка содержимого пункта; без снаппета выводится entry.body"
+    }
+  ],
+  "notes": [
+    "При allowMultiple режим одиночной открытости (open) отключается — состояние ведётся внутренним множеством открытых id.",
+    "Стрелка-индикатор раскрывается поворачивающимся псевдоэлементом ::after, без иконок."
+  ]
+}

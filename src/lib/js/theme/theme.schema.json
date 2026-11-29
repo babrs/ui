@@ -1,0 +1,24 @@
+{
+  "name": "theme",
+  "type": "store",
+  "framework": "svelte",
+  "description": "Реактивное состояние темы оформления: светлая, тёмная или системная. Пишет атрибут data-theme на <html> и запоминает выбор в localStorage (ключ babrs-ui-theme).",
+  "exports": [
+    { "name": "theme", "type": "ThemeStore", "description": "Единственный экземпляр хранилища темы" }
+  ],
+  "members": [
+    { "name": "mode", "type": "'light' | 'dark' | 'system'", "description": "Выбранный режим; по умолчанию 'system'" },
+    { "name": "resolved", "type": "'light' | 'dark'", "description": "Фактически применённая тема (для режима 'system' — по prefers-color-scheme)" },
+    { "name": "initialized", "type": "boolean", "description": "true после вызова init()" }
+  ],
+  "methods": [
+    { "name": "init", "parameters": [], "returns": "void", "description": "Восстанавливает режим из localStorage, применяет тему и подписывается на смену системной темы. Вызывать в onMount; повторный вызов безопасен" },
+    { "name": "set", "parameters": [{ "name": "mode", "type": "'light' | 'dark' | 'system'", "optional": false, "description": "Новый режим" }], "returns": "void", "description": "Задаёт режим, сохраняет его в localStorage и применяет" },
+    { "name": "toggle", "parameters": [], "returns": "void", "description": "Переключает между светлой и тёмной темой по текущей resolved-теме" },
+    { "name": "apply", "parameters": [], "returns": "void", "description": "Вычисляет resolved по mode и записывает data-theme на <html>" }
+  ],
+  "notes": [
+    "На сервере (без window) методы ничего не делают — безопасно для SSR/пререндера.",
+    "Выбор сохраняется между визитами: при следующем открытии вызов init() восстанавливает его из localStorage."
+  ]
+}

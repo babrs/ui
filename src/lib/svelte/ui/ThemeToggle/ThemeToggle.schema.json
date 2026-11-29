@@ -1,0 +1,20 @@
+{
+  "name": "ThemeToggle",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Переключатель светлой/тёмной темы в виде кнопки-тумблера с иконками солнца и луны. Работает через модуль js/theme.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Переключить тему'",
+      "description": "Доступное имя переключателя (aria-label)"
+    }
+  ],
+  "notes": [
+    "Состояние темы живёт в рантайм-модуле js/theme (один экземпляр на приложение), здесь только переключение.",
+    "Инициализация темы из localStorage — за вызовом theme.init() на onMount.",
+    "role=\"switch\" + aria-checked отражают текущий режим."
+  ]
+}

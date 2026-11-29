@@ -1,0 +1,43 @@
+{
+  "name": "Alert",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Панель-уведомление с иконкой по типу (info / success / warning / error), заголовком, текстом и опциональной кнопкой закрытия.",
+  "props": [
+    {
+      "name": "type",
+      "type": "'info' | 'success' | 'warning' | 'error'",
+      "required": false,
+      "defaultValue": "'info'",
+      "description": "Тип уведомления — определяет иконку и раскраску"
+    },
+    { "name": "title", "type": "string", "required": false, "defaultValue": null, "description": "Заголовок" },
+    { "name": "text", "type": "string", "required": false, "defaultValue": null, "description": "Текст сообщения" },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": false,
+      "description": "Показывать кнопку закрытия"
+    },
+    {
+      "name": "onclose",
+      "type": "() => void",
+      "required": false,
+      "isEvent": true,
+      "defaultValue": null,
+      "description": "Закрытие уведомления"
+    },
+    {
+      "name": "children",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Содержимое вместо текста"
+    }
+  ],
+  "notes": [
+    "children выводится вместо пропса text; если заданы оба, wins children.",
+    "Контейнер получает role=\"status\" (role=\"alert\" для type = error) — корректно читается скринридерами."
+  ]
+}

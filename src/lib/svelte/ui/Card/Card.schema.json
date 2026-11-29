@@ -1,0 +1,54 @@
+{
+  "name": "Card",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Универсальная карточка-контейнер: медиа-блок, четыре уровня внутренних отступов, тень и интерактивный режим (ссылка или кнопка-карточка).",
+  "props": [
+    {
+      "name": "padding",
+      "type": "'none' | 'sm' | 'md' | 'lg'",
+      "required": false,
+      "defaultValue": "'md'",
+      "description": "Внутренние отступы"
+    },
+    {
+      "name": "elevated",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": false,
+      "description": "Тень и подсветка при наведении"
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": false,
+      "description": "Карточка-ссылка или кнопка: приподнимается при наведении"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "defaultValue": null,
+      "description": "Адрес, если карточка ведёт на страницу; в этом случае корневой элемент — <a>"
+    },
+    {
+      "name": "media",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Медиа-блок над содержимым"
+    },
+    {
+      "name": "children",
+      "type": "Snippet",
+      "required": true,
+      "defaultValue": null,
+      "description": "Содержимое карточки"
+    }
+  ],
+  "notes": [
+    "interactive без href ведёт себя как кнопка (cursor: pointer); для навигации задавайте href.",
+    "При prefers-reduced-motion анимация приподняжения отключается."
+  ]
+}

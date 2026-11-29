@@ -1,0 +1,60 @@
+{
+  "name": "Tabs",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Вкладки со списком items, счётчиками у подписей, двумя вариантами оформления и двусторонней связью активной вкладки.",
+  "props": [
+    {
+      "name": "items",
+      "type": "Array<TabItem>",
+      "required": true,
+      "defaultValue": "[]",
+      "description": "Вкладки",
+      "fields": [
+        { "name": "id", "type": "string", "description": "Идентификатор вкладки" },
+        { "name": "label", "type": "string", "description": "Подпись вкладки" },
+        { "name": "count", "type": "string", "description": "Счётчик или метка справа от подписи" }
+      ]
+    },
+    {
+      "name": "active",
+      "type": "string",
+      "required": false,
+      "isBindable": true,
+      "defaultValue": "id первой вкладки",
+      "description": "id активной вкладки (двусторонняя связь)"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Вкладки'",
+      "description": "Доступное имя списка вкладок"
+    },
+    {
+      "name": "variant",
+      "type": "'underline' | 'pill'",
+      "required": false,
+      "defaultValue": "'underline'",
+      "description": "Оформление: подчёркивание или заливка"
+    },
+    {
+      "name": "panel",
+      "type": "Snippet<[string]>",
+      "required": false,
+      "defaultValue": null,
+      "description": "Содержимое активной вкладки (получает id вкладки)"
+    },
+    {
+      "name": "children",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Содержимое, если панель не задана"
+    }
+  ],
+  "notes": [
+    "panel и children взаимоисключающие: panel имеет приоритет и получает id активной вкладки как аргумент.",
+    "Ключевым навигациями по вкладкам управляют roving tabindex и стрелки."
+  ]
+}

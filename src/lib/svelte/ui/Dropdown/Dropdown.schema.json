@@ -1,0 +1,48 @@
+{
+  "name": "Dropdown",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Выпадающее меню на нативном popover: снаппет-триггер, пункты с иконками, разделителями и опасными действиями; позиция фиксируется относительно триггера при открытии и при прокрутке.",
+  "props": [
+    {
+      "name": "trigger",
+      "type": "Snippet",
+      "required": true,
+      "defaultValue": null,
+      "description": "Содержимое кнопки-триггера"
+    },
+    {
+      "name": "items",
+      "type": "Array<MenuItem>",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Пункты меню",
+      "fields": [
+        { "name": "id", "type": "string", "description": "Идентификатор" },
+        { "name": "label", "type": "string", "description": "Текст пункта" },
+        { "name": "icon", "type": "string", "description": "Имя иконки" },
+        { "name": "onSelect", "type": "() => void", "description": "Действие при выборе" },
+        { "name": "danger", "type": "boolean", "description": "Опасное действие" },
+        { "name": "divider", "type": "boolean", "description": "Разделитель вместо пункта" }
+      ]
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'end'",
+      "required": false,
+      "defaultValue": "'start'",
+      "description": "Выравнивание меню по триггеру"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "'Меню'",
+      "description": "Доступное имя меню (aria-label)"
+    }
+  ],
+  "notes": [
+    "Меню живёт в <popover> — закрывается кликом вне и Escape.",
+    "Позиция пересчитывается при каждом open: при прокрутке страницы открытое меню не «отстает» от триггера."
+  ]
+}

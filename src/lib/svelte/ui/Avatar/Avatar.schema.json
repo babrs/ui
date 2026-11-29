@@ -1,0 +1,18 @@
+{
+  "name": "Avatar",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Аватар пользователя: изображение, а при его отсутствии или ошибке загрузки — инициалы из имени. Может показывать индикатор статуса (онлайн, офлайн, занят).",
+  "props": [
+    { "name": "src", "type": "string", "required": false, "defaultValue": null, "description": "Адрес изображения. Без него или при ошибке загрузки показываются инициалы" },
+    { "name": "alt", "type": "string", "required": false, "defaultValue": null, "description": "Альтернативный текст. Если задан — аватар получает role=\"img\" и aria-label; иначе скрыт от скринридеров" },
+    { "name": "name", "type": "string", "required": false, "defaultValue": "''", "description": "Имя: берутся первые буквы первых двух слов (например, «Иван Петров» → «ИП»)" },
+    { "name": "size", "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", "required": false, "defaultValue": "md", "description": "Размер: 24, 32, 40, 56, 80 и 96 px соответственно" },
+    { "name": "shape", "type": "'circle' | 'square'", "required": false, "defaultValue": "circle", "description": "Форма: круг или скруглённый квадрат" },
+    { "name": "status", "type": "'online' | 'offline' | 'busy' | null", "required": false, "defaultValue": null, "description": "Индикатор статуса в правом нижнем углу; null — без индикатора" }
+  ],
+  "notes": [
+    "Если не передан ни src, ни name, показывается точка-заглушка «·».",
+    "Ошибка загрузки изображения (onerror) переключает аватар на инициалы без перезагрузки компонента."
+  ]
+}

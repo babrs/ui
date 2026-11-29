@@ -1,0 +1,40 @@
+{
+  "name": "ProductCard",
+  "type": "component",
+  "svelteVersion": 5,
+  "description": "Карточка товара: изображение с бейджем, надзаголовок, название, описание, цена и старая цена, действие в подвале.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "defaultValue": null,
+      "description": "Название"
+    },
+    { "name": "image", "type": "string", "required": false, "defaultValue": null, "description": "Адрес изображения" },
+    { "name": "imageAlt", "type": "string", "required": false, "defaultValue": "''", "description": "Альтернативный текст изображения" },
+    { "name": "eyebrow", "type": "string", "required": false, "defaultValue": null, "description": "Надзаголовок: категория или тип" },
+    { "name": "description", "type": "string", "required": false, "defaultValue": null, "description": "Короткое описание" },
+    { "name": "price", "type": "string", "required": false, "defaultValue": null, "description": "Цена" },
+    { "name": "oldPrice", "type": "string", "required": false, "defaultValue": null, "description": "Старая цена (зачёркивается)" },
+    { "name": "badge", "type": "string", "required": false, "defaultValue": null, "description": "Бейдж на изображении" },
+    {
+      "name": "badgeTone",
+      "type": "'primary' | 'success' | 'warning' | 'info' | 'danger' | 'neutral'",
+      "required": false,
+      "defaultValue": "'primary'",
+      "description": "Тон бейджа"
+    },
+    { "name": "href", "type": "string", "required": false, "defaultValue": null, "description": "Ссылка карточки" },
+    {
+      "name": "action",
+      "type": "Snippet",
+      "required": false,
+      "defaultValue": null,
+      "description": "Кнопка или ссылка в подвале карточки"
+    }
+  ],
+  "notes": [
+    "Без image медиа-блок не рендерится — карточка занимает только контент."
+  ]
+}
