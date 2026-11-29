@@ -1,0 +1,22 @@
+{
+  "name": "LightTheme",
+  "type": "theme",
+  "framework": "pure-css",
+  "description": "Светлая тема — отдельный файл токенов цвета. Его можно скопировать, переписать значения и подключить вместо штатного: структура токенов (отступы, радиусы, типографика) остаётся в ядре, поэтому своя палитра не ломает геометрию.",
+  "scopeSelector": ":root, [data-theme=\"light\"]",
+  "overrides": {
+    "colors": {
+      "tokens": {
+        "--color-bg": "#fdf8f4",
+        "--color-bg-alt": "#f7f0e8",
+        "--color-surface": "#ffffff",
+        "--color-text": "#2d2a26",
+        "--color-text-muted": "#726d67",
+        "--color-border": "#e8dfd5",
+        "--color-primary": "#d13c10",
+        "--color-primary-strong": "#bd370f",
+        "--color-accent": "#f26a3e"
+      }
+    }
+  }
+}

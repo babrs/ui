@@ -1,0 +1,11 @@
+/**
+ * Слой base — самостоятельная точка входа.
+ *
+ * Каркас html/body, контейнер и типографика. Без компонентов и утилит:
+ * удобно для страниц, которые уже стилизованы своими классами.
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@import url('../global/appLayout/appLayout.css') layer(base);
+@import url('../typography/typography.css') layer(base);

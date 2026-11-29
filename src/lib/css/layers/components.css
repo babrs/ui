@@ -1,0 +1,15 @@
+/**
+ * Слой components — самостоятельная точка входа.
+ *
+ * Только атомарные классы: `.button`, `.icon`, `.badge`, `.input`, `.chat-message`.
+ * Компонентам для них Svelte-обёртка не нужна, поэтому слой подключают отдельно,
+ * когда разметка своя, а вид — из кита.
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@import url('../components/buttons.css') layer(components);
+@import url('../components/icons.css') layer(components);
+@import url('../components/badges.css') layer(components);
+@import url('../components/fields.css') layer(components);
+@import url('../components/chat.css') layer(components);

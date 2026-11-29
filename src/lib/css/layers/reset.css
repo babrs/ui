@@ -1,0 +1,13 @@
+/**
+ * Слой reset — самостоятельная точка входа.
+ *
+ * Подключайте, когда нужен только сброс браузерных стилей: например, страница собрана
+ * на своих компонентах, но базовую нормализацию отдаёт кит.
+ *
+ * `@layer` объявлен целиком, чтобы порядок слоёв не зависел от того, какой файл
+ * подключили первым: reset → tokens → base → components → utilities.
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@import url('../resets/normalizer/normalizer.css') layer(reset);

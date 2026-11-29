@@ -1,0 +1,10 @@
+/**
+ * Слой utilities — самостоятельная точка входа.
+ *
+ * Сетки, стек, контейнер и отступы. Подключается последним: утилиты должны
+ * перебивать атомы компонентов.
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@import url('../utilities/utilities.css') layer(utilities);

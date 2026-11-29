@@ -1,69 +1,18 @@
 /**
- * Babrs UI — ядро дизайн-токенов.
- * Палитра, геометрия и типографика взяты из UI-Kit (Travelynx):
- * тёплый песочный фон, терракотовый акцент, DM Sans для текста
- * и Unbounded для всех заголовков.
+ * Babrs UI — ядро дизайн-токенов: то, что не зависит от темы.
+ *
+ * Геометрия, отступы, радиусы, шкала иконок, типографика, движение и каркас.
+ * Цвета сюда не входят — они живут в файлах тем (`themes/lightTheme`, `themes/darkTheme`),
+ * поэтому палитру можно заменить целиком, не переписывая структуру.
  */
 
 :root {
-	color-scheme: light;
+	/*
+	 * Цвета живут в файлах тем: themes/lightTheme/lightTheme.css и themes/darkTheme/darkTheme.css.
+	 * Ядро оставляет только структуру — отступы, радиусы, типографику, движение и каркас,
+	 * поэтому палитру можно заменить целиком, не трогая геометрию.
+	 */
 
-	/* ---------- Поверхности и текст ---------- */
-	--color-bg: #fdf8f4;
-	--color-bg-alt: #f7f0e8;
-	--color-surface: #ffffff;
-	--color-card: var(--color-surface);
-	--color-text: #2d2a26;
-	--color-text-muted: #726d67;
-	--color-border: #e8dfd5;
-	--color-overlay: rgb(45 42 38 / 0.55);
-
-	/* ---------- Акцент ---------- */
-	--color-primary: #d13c10;
-	--color-primary-light: #f26a3e;
-	--color-primary-strong: #bd370f;
-	--color-accent: #f26a3e;
-	--color-on-primary: #ffffff;
-	--color-primary-soft: rgb(209 60 16 / 0.08);
-	--color-primary-glow: rgb(209 60 16 / 0.15);
-
-	/* ---------- Статусы ---------- */
-	/* Базовые значения — заливки и иконки. Для текста на светлом фоне
-	   используйте *-strong: они гарантируют контраст ≥ 4.5:1 (WCAG AA). */
-	--color-success: #457a39;
-	--color-warning: #c4882f;
-	--color-info: #4a7eb5;
-	--color-danger: #c04141;
-
-	--color-success-strong: #3d6b32;
-	--color-warning-strong: #8a5a10;
-	--color-info-strong: #37628f;
-	--color-danger-strong: #b23a3a;
-
-	/* Цвет текста поверх сплошной заливки статуса */
-	--color-on-success: #ffffff;
-	--color-on-warning: #3a2606;
-	--color-on-info: #ffffff;
-	--color-on-danger: #ffffff;
-
-	--color-success-soft: color-mix(in srgb, var(--color-success) 10%, transparent);
-	--color-success-line: color-mix(in srgb, var(--color-success) 22%, transparent);
-	--color-warning-soft: color-mix(in srgb, var(--color-warning) 10%, transparent);
-	--color-warning-line: color-mix(in srgb, var(--color-warning) 22%, transparent);
-	--color-info-soft: color-mix(in srgb, var(--color-info) 10%, transparent);
-	--color-info-line: color-mix(in srgb, var(--color-info) 22%, transparent);
-	--color-danger-soft: color-mix(in srgb, var(--color-danger) 10%, transparent);
-	--color-danger-line: color-mix(in srgb, var(--color-danger) 22%, transparent);
-
-	/* ---------- Иллюстративная палитра ---------- */
-	--color-sand: #f1d8b7;
-	--color-sand-deep: #cfa36b;
-	--color-sky: #cfe8f7;
-	--color-sky-deep: #72a9cb;
-	--color-grass: #c9dca8;
-	--color-grass-deep: #78975a;
-	--color-rose: #e8aaa1;
-	--color-ink: #1e1b18;
 
 	/* ---------- Отступы ---------- */
 	--space-2xs: 0.125rem;

@@ -1,0 +1,11 @@
+/**
+ * Слой tokens — только структурные токены: отступы, радиусы, типографика, движение, каркас.
+ * Цветов здесь нет, поэтому слой не зависит от темы.
+ *
+ * Тему подключайте отдельно: `themes/lightTheme/lightTheme.css` или свой файл на его основе.
+ * Полная точка входа `index.css` подключает стандартные темы сама.
+ */
+
+@layer reset, tokens, base, components, utilities;
+
+@import url('../tokens/coreTokens/coreTokens.css') layer(tokens);
